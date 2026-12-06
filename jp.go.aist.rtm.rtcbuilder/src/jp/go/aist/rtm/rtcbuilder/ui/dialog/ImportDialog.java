@@ -57,7 +57,7 @@ public class ImportDialog extends Dialog {
 	
 	@Override
 	protected Point getInitialSize() {
-		return new Point(500, 150);
+		return new Point(500, 160);
 	}
 	
 	@Override
