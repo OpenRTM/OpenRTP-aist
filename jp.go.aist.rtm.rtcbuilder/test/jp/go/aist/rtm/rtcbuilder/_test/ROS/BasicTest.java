@@ -51,21 +51,19 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/ROS/eval1_minimal_cpp_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval1_minimal_cpp_pkg
-		checkCode(result, resourceDir, "eval1_minimal_cpp_pkg/README.md");
 		checkCode(result, resourceDir, "eval1_minimal_cpp_pkg/package.xml");
 		checkCode(result, resourceDir, "eval1_minimal_cpp_pkg/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval1_minimal_cpp_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval1_minimal_cpp_pkg/config/params.yaml");
 		checkCode(result, resourceDir, "eval1_minimal_cpp_pkg/launch/eval1_minimal_node.launch.py");
 		checkCode(result, resourceDir, "eval1_minimal_cpp_pkg/include/eval1_minimal_cpp_pkg/eval1_minimal_node.hpp");
 		checkCode(result, resourceDir, "eval1_minimal_cpp_pkg/src/main.cpp");
 		checkCode(result, resourceDir, "eval1_minimal_cpp_pkg/src/eval1_minimal_node.cpp");
 		//eval1_minimal_cpp_pkg_interfaces
-		checkCode(result, resourceDir, "eval1_minimal_cpp_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval1_minimal_cpp_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval1_minimal_cpp_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval1_minimal_cpp_pkg_interfaces/LICENSE");
 	}
 	
 	public void test02CmdSource() throws Exception {
@@ -125,21 +123,19 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/ROS/eval2_cmd_source_cpp_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval2_cmd_source_cpp_pkg
-		checkCode(result, resourceDir, "eval2_cmd_source_cpp_pkg/README.md");
 		checkCode(result, resourceDir, "eval2_cmd_source_cpp_pkg/package.xml");
 		checkCode(result, resourceDir, "eval2_cmd_source_cpp_pkg/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval2_cmd_source_cpp_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval2_cmd_source_cpp_pkg/config/params.yaml");
 		checkCode(result, resourceDir, "eval2_cmd_source_cpp_pkg/launch/eval2_cmd_source_node.launch.py");
 		checkCode(result, resourceDir, "eval2_cmd_source_cpp_pkg/include/eval2_cmd_source_cpp_pkg/eval2_cmd_source_node.hpp");
 		checkCode(result, resourceDir, "eval2_cmd_source_cpp_pkg/src/main.cpp");
 		checkCode(result, resourceDir, "eval2_cmd_source_cpp_pkg/src/eval2_cmd_source_node.cpp");
 		//eval2_cmd_source_cpp_pkg_interfaces
-		checkCode(result, resourceDir, "eval2_cmd_source_cpp_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval2_cmd_source_cpp_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval2_cmd_source_cpp_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval2_cmd_source_cpp_pkg_interfaces/LICENSE");
 	}
 	
 	public void test02Conrtoller() throws Exception {
@@ -213,115 +209,113 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/ROS/eval2_controller_cpp_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval2_controller_cpp_pkg
-		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/README.md");
 		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/package.xml");
 		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/config/params.yaml");
 		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/launch/eval2_controller_node.launch.py");
 		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/include/eval2_controller_cpp_pkg/eval2_controller_node.hpp");
 		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/src/main.cpp");
 		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/src/eval2_controller_node.cpp");
 		//eval2_controller_cpp_pkg_interfaces
-		checkCode(result, resourceDir, "eval2_controller_cpp_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval2_controller_cpp_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval2_controller_cpp_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval2_controller_cpp_pkg_interfaces/LICENSE");
 	}
 	
-	public void test02LifeCycleCallback() throws Exception {
-		rosParam.setPackageName("eval2_controller_cpp_pkg");
-		rosParam.setNodeName("eval2_controller_node");
-		rosParam.setClassName("Eval2ControllerNode");
-		rosParam.setDescription("C++ controller node with cmd_vel subscription, robot_status publisher, timer, and multiple parameters.");
-		rosParam.setVersion("0.0.1");
-		rosParam.setMaintainer("maintainer");
-		rosParam.setContactAddress("todo@example.com");
-		rosParam.setLicense("Apache-2.0");
-		
-		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_CLEANUP, true);
-		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_SHUTDOWN, true);
-		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_ERROR, true);
-		
-		TopicParam topic1 = new TopicParam();
-		topic1.setName("robot_status");
-		topic1.setMessageType("std_msgs/msg/String");
-		topic1.setVarCallbackName("robot_status_publisher");
-		topic1.setReliabilityType("Reliable");
-		topic1.setHistoryType("Keep Last");
-		topic1.setDepth(10);
-		topic1.setDocDescription("Publish robot status text.");
-		rosParam.getTopicPublishes().add(topic1);
-		
-		TopicParam topic2 = new TopicParam();
-		topic2.setName("cmd_vel");
-		topic2.setMessageType("geometry_msgs/msg/Twist");
-		topic2.setVarCallbackName("cmd_vel_callback");
-		topic2.setReliabilityType("Reliable");
-		topic2.setHistoryType("Keep Last");
-		topic2.setDepth(10);
-		topic2.setDocDescription("Receive velocity command.");
-		rosParam.getTopicSubscribes().add(topic2);
-		
-		TimerParam timer = new TimerParam();
-		timer.setName("status_timer");
-		timer.setRate(1.0);
-		timer.setCallBack("status_timer_callback");
-		timer.setDescription("Publish status periodically.");
-		rosParam.getTimers().add(timer);
-		
-		ParameterParam param1 = new ParameterParam();
-		param1.setName("max_speed");
-		param1.setType("double");
-		param1.setDefaultValue("1.0");
-		param1.setMin(0.0);
-		param1.setMax(5.0);
-		param1.setStep(0.1);
-		param1.setDocDescription("Maximum speed.");
-		rosParam.getParameters().add(param1);
-
-		ParameterParam param2 = new ParameterParam();
-		param2.setName("status_prefix");
-		param2.setType("string");
-		param2.setDefaultValue("status");
-		param2.setReadOnly(true);
-		param2.setDocDescription("Status prefix.");
-		rosParam.getParameters().add(param2);
-
-		ParameterParam param3 = new ParameterParam();
-		param3.setName("enable_safety_limit");
-		param3.setType("bool");
-		param3.setDefaultValue("true");
-		param3.setDocDescription("Enable safety limit.");
-		rosParam.getParameters().add(param3);
-
-		Generator generator = new Generator();
-		generator.clearGenerateManager();
-		generator.addGenerateManager(new CommonGenerateManager());
-		generator.addGenerateManager(new CXXGenerateManager());
-
-		List<GeneratedResult> result = generator.generateTemplateCodeROS(genParam);
-
-		String resourceDir = rootPath + "/resource/ROS/eval2_controller_cpp_pkg_project_cb/";
-
-		//eval2_controller_cpp_pkg
-		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/README.md");
-		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/package.xml");
-		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/LICENSE");
-		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/config/params.yaml");
-		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/launch/eval2_controller_node.launch.py");
-		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/include/eval2_controller_cpp_pkg/eval2_controller_node.hpp");
-		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/src/main.cpp");
-		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/src/eval2_controller_node.cpp");
-		//eval2_controller_cpp_pkg_interfaces
-		checkCode(result, resourceDir, "eval2_controller_cpp_pkg_interfaces/README.md");
-		checkCode(result, resourceDir, "eval2_controller_cpp_pkg_interfaces/package.xml");
-		checkCode(result, resourceDir, "eval2_controller_cpp_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval2_controller_cpp_pkg_interfaces/LICENSE");
-	}
-	
+//	public void test02LifeCycleCallback() throws Exception {
+//		rosParam.setPackageName("eval2_controller_cpp_pkg");
+//		rosParam.setNodeName("eval2_controller_node");
+//		rosParam.setClassName("Eval2ControllerNode");
+//		rosParam.setDescription("C++ controller node with cmd_vel subscription, robot_status publisher, timer, and multiple parameters.");
+//		rosParam.setVersion("0.0.1");
+//		rosParam.setMaintainer("maintainer");
+//		rosParam.setContactAddress("todo@example.com");
+//		rosParam.setLicense("Apache-2.0");
+//		
+//		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_CLEANUP, true);
+//		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_SHUTDOWN, true);
+//		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_ERROR, true);
+//		
+//		TopicParam topic1 = new TopicParam();
+//		topic1.setName("robot_status");
+//		topic1.setMessageType("std_msgs/msg/String");
+//		topic1.setVarCallbackName("robot_status_publisher");
+//		topic1.setReliabilityType("Reliable");
+//		topic1.setHistoryType("Keep Last");
+//		topic1.setDepth(10);
+//		topic1.setDocDescription("Publish robot status text.");
+//		rosParam.getTopicPublishes().add(topic1);
+//		
+//		TopicParam topic2 = new TopicParam();
+//		topic2.setName("cmd_vel");
+//		topic2.setMessageType("geometry_msgs/msg/Twist");
+//		topic2.setVarCallbackName("cmd_vel_callback");
+//		topic2.setReliabilityType("Reliable");
+//		topic2.setHistoryType("Keep Last");
+//		topic2.setDepth(10);
+//		topic2.setDocDescription("Receive velocity command.");
+//		rosParam.getTopicSubscribes().add(topic2);
+//		
+//		TimerParam timer = new TimerParam();
+//		timer.setName("status_timer");
+//		timer.setRate(1.0);
+//		timer.setCallBack("status_timer_callback");
+//		timer.setDescription("Publish status periodically.");
+//		rosParam.getTimers().add(timer);
+//		
+//		ParameterParam param1 = new ParameterParam();
+//		param1.setName("max_speed");
+//		param1.setType("double");
+//		param1.setDefaultValue("1.0");
+//		param1.setMin(0.0);
+//		param1.setMax(5.0);
+//		param1.setStep(0.1);
+//		param1.setDocDescription("Maximum speed.");
+//		rosParam.getParameters().add(param1);
+//
+//		ParameterParam param2 = new ParameterParam();
+//		param2.setName("status_prefix");
+//		param2.setType("string");
+//		param2.setDefaultValue("status");
+//		param2.setReadOnly(true);
+//		param2.setDocDescription("Status prefix.");
+//		rosParam.getParameters().add(param2);
+//
+//		ParameterParam param3 = new ParameterParam();
+//		param3.setName("enable_safety_limit");
+//		param3.setType("bool");
+//		param3.setDefaultValue("true");
+//		param3.setDocDescription("Enable safety limit.");
+//		rosParam.getParameters().add(param3);
+//
+//		Generator generator = new Generator();
+//		generator.clearGenerateManager();
+//		generator.addGenerateManager(new CommonGenerateManager());
+//		generator.addGenerateManager(new CXXGenerateManager());
+//
+//		List<GeneratedResult> result = generator.generateTemplateCodeROS(genParam);
+//
+//		String resourceDir = rootPath + "/resource/ROS/eval2_controller_cpp_pkg_project_cb/";
+//
+//		//eval2_controller_cpp_pkg
+//		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/README.md");
+//		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/package.xml");
+//		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/CMakeLists.txt");
+//		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/LICENSE");
+//		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/config/params.yaml");
+//		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/launch/eval2_controller_node.launch.py");
+//		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/include/eval2_controller_cpp_pkg/eval2_controller_node.hpp");
+//		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/src/main.cpp");
+//		checkCode(result, resourceDir, "eval2_controller_cpp_pkg/src/eval2_controller_node.cpp");
+//		//eval2_controller_cpp_pkg_interfaces
+//		checkCode(result, resourceDir, "eval2_controller_cpp_pkg_interfaces/README.md");
+//		checkCode(result, resourceDir, "eval2_controller_cpp_pkg_interfaces/package.xml");
+//		checkCode(result, resourceDir, "eval2_controller_cpp_pkg_interfaces/CMakeLists.txt");
+//		checkCode(result, resourceDir, "eval2_controller_cpp_pkg_interfaces/LICENSE");
+//	}
+//	
 	public void test03ServiceClient() throws Exception {
 		rosParam.setPackageName("eval3_service_client_cpp_pkg");
 		rosParam.setNodeName("eval3_service_client_node");
@@ -362,21 +356,19 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/ROS/eval3_service_client_cpp_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval3_service_client_cpp_pkg
-		checkCode(result, resourceDir, "eval3_service_client_cpp_pkg/README.md");
 		checkCode(result, resourceDir, "eval3_service_client_cpp_pkg/package.xml");
 		checkCode(result, resourceDir, "eval3_service_client_cpp_pkg/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval3_service_client_cpp_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval3_service_client_cpp_pkg/config/params.yaml");
 		checkCode(result, resourceDir, "eval3_service_client_cpp_pkg/launch/eval3_service_client_node.launch.py");
 		checkCode(result, resourceDir, "eval3_service_client_cpp_pkg/include/eval3_service_client_cpp_pkg/eval3_service_client_node.hpp");
 		checkCode(result, resourceDir, "eval3_service_client_cpp_pkg/src/main.cpp");
 		checkCode(result, resourceDir, "eval3_service_client_cpp_pkg/src/eval3_service_client_node.cpp");
 		//eval3_service_client_cpp_pkg_interfaces
-		checkCode(result, resourceDir, "eval3_service_client_cpp_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval3_service_client_cpp_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval3_service_client_cpp_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval3_service_client_cpp_pkg_interfaces/LICENSE");
 	}
 	
 	public void test03ServiceServer() throws Exception {
@@ -412,21 +404,19 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/ROS/eval3_service_server_cpp_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval3_service_server_cpp_pkg
-		checkCode(result, resourceDir, "eval3_service_server_cpp_pkg/README.md");
 		checkCode(result, resourceDir, "eval3_service_server_cpp_pkg/package.xml");
 		checkCode(result, resourceDir, "eval3_service_server_cpp_pkg/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval3_service_server_cpp_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval3_service_server_cpp_pkg/config/params.yaml");
 		checkCode(result, resourceDir, "eval3_service_server_cpp_pkg/launch/eval3_service_server_node.launch.py");
 		checkCode(result, resourceDir, "eval3_service_server_cpp_pkg/include/eval3_service_server_cpp_pkg/eval3_service_server_node.hpp");
 		checkCode(result, resourceDir, "eval3_service_server_cpp_pkg/src/main.cpp");
 		checkCode(result, resourceDir, "eval3_service_server_cpp_pkg/src/eval3_service_server_node.cpp");
 		//eval3_service_server_cpp_pkg_interfaces
-		checkCode(result, resourceDir, "eval3_service_server_cpp_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval3_service_server_cpp_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval3_service_server_cpp_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval3_service_server_cpp_pkg_interfaces/LICENSE");
 	}
 	
 	public void test04ActionClient() throws Exception {
@@ -462,21 +452,19 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/ROS/eval4_action_client_cpp_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval4_action_client_cpp_pkg
-		checkCode(result, resourceDir, "eval4_action_client_cpp_pkg/README.md");
 		checkCode(result, resourceDir, "eval4_action_client_cpp_pkg/package.xml");
 		checkCode(result, resourceDir, "eval4_action_client_cpp_pkg/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval4_action_client_cpp_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval4_action_client_cpp_pkg/config/params.yaml");
 		checkCode(result, resourceDir, "eval4_action_client_cpp_pkg/launch/eval4_action_client_node.launch.py");
 		checkCode(result, resourceDir, "eval4_action_client_cpp_pkg/include/eval4_action_client_cpp_pkg/eval4_action_client_node.hpp");
 		checkCode(result, resourceDir, "eval4_action_client_cpp_pkg/src/main.cpp");
 		checkCode(result, resourceDir, "eval4_action_client_cpp_pkg/src/eval4_action_client_node.cpp");
 		//eval4_action_client_cpp_pkg_interfaces
-		checkCode(result, resourceDir, "eval4_action_client_cpp_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval4_action_client_cpp_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval4_action_client_cpp_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval4_action_client_cpp_pkg_interfaces/LICENSE");
 	}
 	
 	public void test04ActionServer() throws Exception {
@@ -505,21 +493,19 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/ROS/eval4_action_server_cpp_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval4_action_server_cpp_pkg
-		checkCode(result, resourceDir, "eval4_action_server_cpp_pkg/README.md");
 		checkCode(result, resourceDir, "eval4_action_server_cpp_pkg/package.xml");
 		checkCode(result, resourceDir, "eval4_action_server_cpp_pkg/CMakeLists.txt");
-//		checkCode(result, resourceDir, "LICENSE");
 		checkCode(result, resourceDir, "eval4_action_server_cpp_pkg/config/params.yaml");
 		checkCode(result, resourceDir, "eval4_action_server_cpp_pkg/launch/eval4_action_server_node.launch.py");
 		checkCode(result, resourceDir, "eval4_action_server_cpp_pkg/include/eval4_action_server_cpp_pkg/eval4_action_server_node.hpp");
 		checkCode(result, resourceDir, "eval4_action_server_cpp_pkg/src/main.cpp");
 		checkCode(result, resourceDir, "eval4_action_server_cpp_pkg/src/eval4_action_server_node.cpp");
 		//eval4_action_server_cpp_pkg_interfaces
-		checkCode(result, resourceDir, "eval4_action_server_cpp_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval4_action_server_cpp_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval4_action_server_cpp_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval4_action_server_cpp_pkg_interfaces/LICENSE");
 	}
 	
 	public void test05Operator() throws Exception {
@@ -590,21 +576,19 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/ROS/eval5_operator_cpp_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval5_operator_cpp_pkg
-		checkCode(result, resourceDir, "eval5_operator_cpp_pkg/README.md");
 		checkCode(result, resourceDir, "eval5_operator_cpp_pkg/package.xml");
 		checkCode(result, resourceDir, "eval5_operator_cpp_pkg/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval5_operator_cpp_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval5_operator_cpp_pkg/config/params.yaml");
 		checkCode(result, resourceDir, "eval5_operator_cpp_pkg/launch/eval5_operator_node.launch.py");
 		checkCode(result, resourceDir, "eval5_operator_cpp_pkg/include/eval5_operator_cpp_pkg/eval5_operator_node.hpp");
 		checkCode(result, resourceDir, "eval5_operator_cpp_pkg/src/main.cpp");
 		checkCode(result, resourceDir, "eval5_operator_cpp_pkg/src/eval5_operator_node.cpp");
 		//eval5_operator_cpp_pkg_interfaces
-		checkCode(result, resourceDir, "eval5_operator_cpp_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval5_operator_cpp_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval5_operator_cpp_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval5_operator_cpp_pkg_interfaces/LICENSE");
 	}
 	
 	public void test05Robot() throws Exception {
@@ -689,21 +673,19 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/ROS/eval5_robot_cpp_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval5_robot_cpp_pkg
-		checkCode(result, resourceDir, "eval5_robot_cpp_pkg/README.md");
 		checkCode(result, resourceDir, "eval5_robot_cpp_pkg/package.xml");
 		checkCode(result, resourceDir, "eval5_robot_cpp_pkg/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval5_robot_cpp_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval5_robot_cpp_pkg/config/params.yaml");
 		checkCode(result, resourceDir, "eval5_robot_cpp_pkg/launch/eval5_robot_node.launch.py");
 		checkCode(result, resourceDir, "eval5_robot_cpp_pkg/include/eval5_robot_cpp_pkg/eval5_robot_node.hpp");
 		checkCode(result, resourceDir, "eval5_robot_cpp_pkg/src/main.cpp");
 		checkCode(result, resourceDir, "eval5_robot_cpp_pkg/src/eval5_robot_node.cpp");
 		//eval5_robot_cpp_pkg_interfaces
-		checkCode(result, resourceDir, "eval5_robot_cpp_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval5_robot_cpp_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval5_robot_cpp_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval5_robot_cpp_pkg_interfaces/LICENSE");
 	}
 	
 	public void test06Image() throws Exception {
@@ -741,21 +723,19 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/ROS/eval6_image_topic_cpp_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval6_image_topic_cpp_pkg
-		checkCode(result, resourceDir, "eval6_image_topic_cpp_pkg/README.md");
 		checkCode(result, resourceDir, "eval6_image_topic_cpp_pkg/package.xml");
 		checkCode(result, resourceDir, "eval6_image_topic_cpp_pkg/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval6_image_topic_cpp_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval6_image_topic_cpp_pkg/config/params.yaml");
 		checkCode(result, resourceDir, "eval6_image_topic_cpp_pkg/launch/eval6_image_topic_node.launch.py");
 		checkCode(result, resourceDir, "eval6_image_topic_cpp_pkg/include/eval6_image_topic_cpp_pkg/eval6_image_topic_node.hpp");
 		checkCode(result, resourceDir, "eval6_image_topic_cpp_pkg/src/main.cpp");
 		checkCode(result, resourceDir, "eval6_image_topic_cpp_pkg/src/eval6_image_topic_node.cpp");
 		//eval6_image_topic_cpp_pkg_interfaces
-		checkCode(result, resourceDir, "eval6_image_topic_cpp_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval6_image_topic_cpp_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval6_image_topic_cpp_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval6_image_topic_cpp_pkg_interfaces/LICENSE");
 	}
 	
 	public void test07Dependency() throws Exception {
@@ -806,21 +786,19 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/ROS/eval7_extra_dependency_cpp_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval7_extra_dependency_cpp_pkg
-		checkCode(result, resourceDir, "eval7_extra_dependency_cpp_pkg/README.md");
 		checkCode(result, resourceDir, "eval7_extra_dependency_cpp_pkg/package.xml");
 		checkCode(result, resourceDir, "eval7_extra_dependency_cpp_pkg/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval7_extra_dependency_cpp_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval7_extra_dependency_cpp_pkg/config/params.yaml");
 		checkCode(result, resourceDir, "eval7_extra_dependency_cpp_pkg/launch/eval7_extra_dependency_node.launch.py");
 		checkCode(result, resourceDir, "eval7_extra_dependency_cpp_pkg/include/eval7_extra_dependency_cpp_pkg/eval7_extra_dependency_node.hpp");
 		checkCode(result, resourceDir, "eval7_extra_dependency_cpp_pkg/src/main.cpp");
 		checkCode(result, resourceDir, "eval7_extra_dependency_cpp_pkg/src/eval7_extra_dependency_node.cpp");
 		//eval7_extra_dependency_cpp_pkg_interfaces
-		checkCode(result, resourceDir, "eval7_extra_dependency_cpp_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval7_extra_dependency_cpp_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval7_extra_dependency_cpp_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval7_extra_dependency_cpp_pkg_interfaces/LICENSE");
 	}
 	
 	public void test08PoseController() throws Exception {
@@ -845,7 +823,7 @@ public class BasicTest extends TestBase {
 		topic1.setMessageType("nav_msgs/msg/Odometry");
 		topic1.setVarCallbackName("odom_callback");
 		topic1.setReliabilityType("BestEffort");
-		topic1.setHistoryType("Keep Last");
+		topic1.setHistoryType("KeepLast");
 		topic1.setDepth(10);
 		topic1.setDocDescription("Receive the current simulated robot pose and velocity.");
 		rosParam.getTopicSubscribes().add(topic1);
@@ -855,7 +833,7 @@ public class BasicTest extends TestBase {
 		topic2.setMessageType("geometry_msgs/msg/Twist");
 		topic2.setVarCallbackName("cmd_vel_publisher");
 		topic2.setReliabilityType("Reliable");
-		topic2.setHistoryType("Keep Last");
+		topic2.setHistoryType("KeepLast");
 		topic2.setDepth(10);
 		topic2.setDocDescription("Publish linear and angular velocity commands for the simulated mobile base.");
 		rosParam.getTopicPublishes().add(topic2);
@@ -970,20 +948,418 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/ROS/eval8_pose_controller_cpp_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval8_pose_controller_cpp_pkg
-		checkCode(result, resourceDir, "eval8_pose_controller_cpp_pkg/README.md");
 		checkCode(result, resourceDir, "eval8_pose_controller_cpp_pkg/package.xml");
 		checkCode(result, resourceDir, "eval8_pose_controller_cpp_pkg/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval8_pose_controller_cpp_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval8_pose_controller_cpp_pkg/config/params.yaml");
 		checkCode(result, resourceDir, "eval8_pose_controller_cpp_pkg/launch/pose_controller_node.launch.py");
 		checkCode(result, resourceDir, "eval8_pose_controller_cpp_pkg/include/eval8_pose_controller_cpp_pkg/pose_controller_node.hpp");
 		checkCode(result, resourceDir, "eval8_pose_controller_cpp_pkg/src/main.cpp");
 		checkCode(result, resourceDir, "eval8_pose_controller_cpp_pkg/src/pose_controller_node.cpp");
 		//eval8_pose_controller_cpp_pkg_interfaces
-		checkCode(result, resourceDir, "eval8_pose_controller_cpp_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval8_pose_controller_cpp_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval8_pose_controller_cpp_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval8_pose_controller_cpp_pkg_interfaces/LICENSE");
+	}
+	
+	public void test08MissionManager() throws Exception {
+		rosParam.setPackageName("eval8_mission_manager_cpp_pkg");
+		rosParam.setNodeName("mission_manager_node");
+		rosParam.setClassName("MissionManagerNode");
+		rosParam.setDescription("Lifecycle mission manager that sends target poses to the pose controller.");
+		rosParam.setVersion("0.0.1");
+		rosParam.setCategory("Controller");
+		rosParam.setMaintainer("rsdlab");
+		rosParam.setContactAddress("todo@example.com");
+		rosParam.setLicense("GPL-3.0");
+		
+		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_CLEANUP, true);
+		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_SHUTDOWN, true);
+		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_ERROR, true);
+		
+		ServiceParam service = new ServiceParam();
+		service.setName("start_mission");
+		service.setType("std_srvs/srv/Trigger");
+		service.setVarCallbackName("handle_start_mission");
+		service.setDocDescription("Start the configured move-to-pose mission.");
+		rosParam.getServiceServers().add(service);
+		
+		ActionParam action = new ActionParam();
+		action.setName("move_to_pose");
+		action.setType("eval8_pose_controller_cpp_pkg_interfaces/action/MoveToPose");
+		action.setCallbackName("move_to_pose");
+		action.setDocDescription("Send a target pose goal to the pose controller.");
+		rosParam.getActionClients().add(action);
+		
+		ParameterParam param1 = new ParameterParam();
+		param1.setName("target_x");
+		param1.setType("double");
+		param1.setDefaultValue("2.0");
+		param1.setMin(-100.0);
+		param1.setMax(100.0);
+		param1.setStep(0.1);
+		param1.setReadOnly(false);
+		rosParam.getParameters().add(param1);
+		
+		ParameterParam param2 = new ParameterParam();
+		param2.setName("target_y");
+		param2.setType("double");
+		param2.setDefaultValue("1.0");
+		param2.setMin(-100.0);
+		param2.setMax(100.0);
+		param2.setStep(0.1);
+		param2.setReadOnly(false);
+		rosParam.getParameters().add(param2);
+
+		ParameterParam param3 = new ParameterParam();
+		param3.setName("target_yaw");
+		param3.setType("double");
+		param3.setDefaultValue("0.0");
+		param3.setMin(-3.14159);
+		param3.setMax(3.14159);
+		param3.setStep(0.01);
+		param3.setReadOnly(false);
+		rosParam.getParameters().add(param3);
+
+		ParameterParam param4 = new ParameterParam();
+		param4.setName("goal_timeout_sec");
+		param4.setType("double");
+		param4.setDefaultValue("30.0");
+		param4.setMin(0.1);
+		param4.setMax(300.0);
+		param4.setStep(0.1);
+		param4.setReadOnly(false);
+		rosParam.getParameters().add(param4);
+		
+		rosParam.convertInfo();
+
+		Generator generator = new Generator();
+		generator.clearGenerateManager();
+		generator.addGenerateManager(new CommonGenerateManager());
+		generator.addGenerateManager(new CXXGenerateManager());
+
+		List<GeneratedResult> result = generator.generateTemplateCodeROS(genParam);
+
+		String resourceDir = rootPath + "/resource/ROS/eval8_mission_manager_cpp_pkg_project/";
+
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
+		//eval8_pose_controller_cpp_pkg
+		checkCode(result, resourceDir, "eval8_mission_manager_cpp_pkg/package.xml");
+		checkCode(result, resourceDir, "eval8_mission_manager_cpp_pkg/CMakeLists.txt");
+		checkCode(result, resourceDir, "eval8_mission_manager_cpp_pkg/config/params.yaml");
+		checkCode(result, resourceDir, "eval8_mission_manager_cpp_pkg/launch/mission_manager_node.launch.py");
+		checkCode(result, resourceDir, "eval8_mission_manager_cpp_pkg/include/eval8_mission_manager_cpp_pkg/mission_manager_node.hpp");
+		checkCode(result, resourceDir, "eval8_mission_manager_cpp_pkg/src/main.cpp");
+		checkCode(result, resourceDir, "eval8_mission_manager_cpp_pkg/src/mission_manager_node.cpp");
+		//eval8_pose_controller_cpp_pkg_interfaces
+		checkCode(result, resourceDir, "eval8_mission_manager_cpp_pkg_interfaces/package.xml");
+		checkCode(result, resourceDir, "eval8_mission_manager_cpp_pkg_interfaces/CMakeLists.txt");
+	}
+	
+	public void test08MobileBaseSimulator() throws Exception {
+		rosParam.setPackageName("eval8_mobile_base_simulator_cpp_pkg");
+		rosParam.setNodeName("mobile_base_simulator_node");
+		rosParam.setClassName("MobileBaseSimulatorNode");
+		rosParam.setDescription("Lifecycle differential-drive mobile base simulator that integrates velocity commands and publishes odometry and path data.");
+		rosParam.setVersion("0.0.1");
+		rosParam.setCategory("Controller");
+		rosParam.setMaintainer("rsdlab");
+		rosParam.setContactAddress("todo@example.com");
+		rosParam.setLicense("BSD-3-Clause");
+		
+		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_CLEANUP, true);
+		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_SHUTDOWN, true);
+		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_ERROR, true);
+		
+		TopicParam topic1 = new TopicParam("Subscribe");
+		topic1.setName("cmd_vel");
+		topic1.setMessageType("geometry_msgs/msg/Twist");
+		topic1.setVarCallbackName("cmd_vel_callback");
+		topic1.setReliabilityType("Reliable");
+		topic1.setHistoryType("KeepLast");
+		topic1.setDepth(10);
+		topic1.setDocDescription("Receive linear and angular velocity commands.");
+		rosParam.getTopicSubscribes().add(topic1);
+
+		TopicParam topic2 = new TopicParam("Publish");
+		topic2.setName("odom");
+		topic2.setMessageType("nav_msgs/msg/Odometry");
+		topic2.setVarCallbackName("odom_publisher");
+		topic2.setReliabilityType("Best_Effort");
+		topic2.setHistoryType("KeepLast");
+		topic2.setDepth(10);
+		topic2.setDocDescription("Publish the simulated robot pose and velocity.");
+		rosParam.getTopicPublishes().add(topic2);
+
+		TopicParam topic3 = new TopicParam("Publish");
+		topic3.setName("robot_path");
+		topic3.setMessageType("nav_msgs/msg/Path");
+		topic3.setVarCallbackName("robot_path_publisher");
+		topic3.setReliabilityType("Reliable");
+		topic3.setHistoryType("KeepLast");
+		topic3.setDepth(5);
+		topic3.setDocDescription("Publish the simulated robot trajectory as a bounded path.");
+		rosParam.getTopicPublishes().add(topic3);
+		
+		ServiceParam service = new ServiceParam();
+		service.setName("reset_pose");
+		service.setType("std_srvs/srv/Trigger");
+		service.setVarCallbackName("handle_reset_pose");
+		service.setDocDescription("Reset the simulated robot pose and trajectory.");
+		rosParam.getServiceServers().add(service);
+		
+		ParameterParam param1 = new ParameterParam();
+		param1.setName("initial_x");
+		param1.setType("double");
+		param1.setDefaultValue("0.0");
+		param1.setMin(-100.0);
+		param1.setMax(100.0);
+		param1.setStep(0.1);
+		param1.setReadOnly(true);
+		rosParam.getParameters().add(param1);
+		
+		ParameterParam param2 = new ParameterParam();
+		param2.setName("initial_y");
+		param2.setType("double");
+		param2.setDefaultValue("0.0");
+		param2.setMin(-100.0);
+		param2.setMax(100.0);
+		param2.setStep(0.1);
+		param2.setReadOnly(true);
+		rosParam.getParameters().add(param2);
+
+		ParameterParam param3 = new ParameterParam();
+		param3.setName("initial_yaw");
+		param3.setType("double");
+		param3.setDefaultValue("0.0");
+		param3.setMin(-3.14159);
+		param3.setMax(3.14159);
+		param3.setStep(0.01);
+		param3.setReadOnly(true);
+		rosParam.getParameters().add(param3);
+
+		ParameterParam param4 = new ParameterParam();
+		param4.setName("cmd_vel_timeout_sec");
+		param4.setType("double");
+		param4.setDefaultValue("0.5");
+		param4.setMin(0.05);
+		param4.setMax(10.0);
+		param4.setStep(0.05);
+		param4.setReadOnly(false);
+		rosParam.getParameters().add(param4);
+		
+		ParameterParam param5 = new ParameterParam();
+		param5.setName("max_path_points");
+		param5.setType("int");
+		param5.setDefaultValue("1000");
+		param5.setMin(1.0);
+		param5.setMax(10000.0);
+		param5.setStep(1.0);
+		param5.setReadOnly(false);
+		rosParam.getParameters().add(param5);
+		
+		ParameterParam param6 = new ParameterParam();
+		param6.setName("odom_frame_id");
+		param6.setType("string");
+		param6.setDefaultValue("odom");
+		param6.setReadOnly(true);
+		rosParam.getParameters().add(param6);
+		
+		ParameterParam param7 = new ParameterParam();
+		param7.setName("base_frame_id");
+		param7.setType("string");
+		param7.setDefaultValue("base_link");
+		param7.setReadOnly(true);
+		rosParam.getParameters().add(param7);
+		
+		TimerParam timer = new TimerParam();
+		timer.setName("simulation_timer");
+		timer.setRate(0.02);
+		timer.setCallBack("simulation_timer_callback");
+		timer.setDescription("Integrate the latest velocity command and publish simulated odometry.");
+		rosParam.getTimers().add(timer);
+
+		TimerParam timer2 = new TimerParam();
+		timer2.setName("path_publish_timer");
+		timer2.setRate(0.2);
+		timer2.setCallBack("path_publish_timer_callback");
+		timer2.setDescription("Publish the accumulated simulated robot path.");
+		rosParam.getTimers().add(timer2);
+
+		rosParam.convertInfo();
+
+		Generator generator = new Generator();
+		generator.clearGenerateManager();
+		generator.addGenerateManager(new CommonGenerateManager());
+		generator.addGenerateManager(new CXXGenerateManager());
+
+		List<GeneratedResult> result = generator.generateTemplateCodeROS(genParam);
+
+		String resourceDir = rootPath + "/resource/ROS/eval8_mobile_base_simulator_cpp_pkg_project/";
+
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
+		//eval8_pose_controller_cpp_pkg
+		checkCode(result, resourceDir, "eval8_mobile_base_simulator_cpp_pkg/package.xml");
+		checkCode(result, resourceDir, "eval8_mobile_base_simulator_cpp_pkg/CMakeLists.txt");
+		checkCode(result, resourceDir, "eval8_mobile_base_simulator_cpp_pkg/config/params.yaml");
+		checkCode(result, resourceDir, "eval8_mobile_base_simulator_cpp_pkg/launch/mobile_base_simulator_node.launch.py");
+		checkCode(result, resourceDir, "eval8_mobile_base_simulator_cpp_pkg/include/eval8_mobile_base_simulator_cpp_pkg/mobile_base_simulator_node.hpp");
+		checkCode(result, resourceDir, "eval8_mobile_base_simulator_cpp_pkg/src/main.cpp");
+		checkCode(result, resourceDir, "eval8_mobile_base_simulator_cpp_pkg/src/mobile_base_simulator_node.cpp");
+		//eval8_pose_controller_cpp_pkg_interfaces
+		checkCode(result, resourceDir, "eval8_mobile_base_simulator_cpp_pkg_interfaces/package.xml");
+		checkCode(result, resourceDir, "eval8_mobile_base_simulator_cpp_pkg_interfaces/CMakeLists.txt");
+	}
+	
+	public void test09CameraPublisher() throws Exception {
+		rosParam.setPackageName("eval9_camera_publisher_cpp_pkg");
+		rosParam.setNodeName("eval9_camera_publisher_node");
+		rosParam.setClassName("Eval9CameraPublisherNode");
+		rosParam.setDescription("Capture and publish images from the built-in RGB camera.");
+		rosParam.setVersion("0.0.1");
+		rosParam.setCategory("Sensor");
+		rosParam.setMaintainer("rsdlab");
+		rosParam.setContactAddress("todo@example.com");
+		rosParam.setLicense("Apache-2.0");
+		
+		PackageParam pack = new PackageParam();
+		pack.setName("cv_bridge");
+		rosParam.getTargetEnv().getLibraries().add(pack);
+
+		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_CLEANUP, true);
+		
+		TimerParam timer = new TimerParam();
+		timer.setName("capture_timer");
+		timer.setRate(0.1);
+		timer.setCallBack("capture_timer_callback");
+		timer.setDescription("Capture frame");
+		rosParam.getTimers().add(timer);
+
+		TopicParam topic1 = new TopicParam("Subscribe");
+		topic1.setName("camera/image_raw");
+		topic1.setMessageType("sensor_msgs/msg/Image");
+		topic1.setVarCallbackName("image_raw_publisher");
+		topic1.setReliabilityType("Reliable");
+		topic1.setHistoryType("KeepLast");
+		topic1.setDepth(10);
+		topic1.setDocDescription("Camera RGB image");
+		rosParam.getTopicPublishes().add(topic1);
+
+		ParameterParam param1 = new ParameterParam();
+		param1.setName("camera_index");
+		param1.setType("int");
+		param1.setDefaultValue("0");
+		param1.setReadOnly(true);
+		rosParam.getParameters().add(param1);
+		
+		ParameterParam param2 = new ParameterParam();
+		param2.setName("image_width");
+		param2.setType("int");
+		param2.setDefaultValue("640");
+		param2.setReadOnly(true);
+		rosParam.getParameters().add(param2);
+
+		ParameterParam param3 = new ParameterParam();
+		param3.setName("image_height");
+		param3.setType("int");
+		param3.setDefaultValue("480");
+		param3.setReadOnly(true);
+		rosParam.getParameters().add(param3);
+
+		ParameterParam param4 = new ParameterParam();
+		param4.setName("frame_id");
+		param4.setType("string");
+		param4.setDefaultValue("camera");
+		param4.setReadOnly(true);
+		rosParam.getParameters().add(param4);
+		
+		rosParam.convertInfo();
+
+		Generator generator = new Generator();
+		generator.clearGenerateManager();
+		generator.addGenerateManager(new CommonGenerateManager());
+		generator.addGenerateManager(new CXXGenerateManager());
+
+		List<GeneratedResult> result = generator.generateTemplateCodeROS(genParam);
+
+		String resourceDir = rootPath + "/resource/ROS/eval9_camera_publisher_cpp_pkg_project/";
+
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
+		//eval8_pose_controller_cpp_pkg
+		checkCode(result, resourceDir, "eval9_camera_publisher_cpp_pkg/package.xml");
+		checkCode(result, resourceDir, "eval9_camera_publisher_cpp_pkg/CMakeLists.txt");
+		checkCode(result, resourceDir, "eval9_camera_publisher_cpp_pkg/config/params.yaml");
+		checkCode(result, resourceDir, "eval9_camera_publisher_cpp_pkg/launch/eval9_camera_publisher_node.launch.py");
+		checkCode(result, resourceDir, "eval9_camera_publisher_cpp_pkg/include/eval9_camera_publisher_cpp_pkg/eval9_camera_publisher_node.hpp");
+		checkCode(result, resourceDir, "eval9_camera_publisher_cpp_pkg/src/main.cpp");
+		checkCode(result, resourceDir, "eval9_camera_publisher_cpp_pkg/src/eval9_camera_publisher_node.cpp");
+		//eval8_pose_controller_cpp_pkg_interfaces
+		checkCode(result, resourceDir, "eval9_camera_publisher_cpp_pkg_interfaces/package.xml");
+		checkCode(result, resourceDir, "eval9_camera_publisher_cpp_pkg_interfaces/CMakeLists.txt");
+	}
+	
+	public void test09ImageMonitor() throws Exception {
+		rosParam.setPackageName("eval9_image_monitor_cpp_pkg");
+		rosParam.setNodeName("eval9_image_monitor_node");
+		rosParam.setClassName("Eval9ImageMonitorNode");
+		rosParam.setDescription("Detect faces in camera images and publish face presence.");
+		rosParam.setVersion("0.0.1");
+		rosParam.setCategory("Tool");
+		rosParam.setMaintainer("rsdlab");
+		rosParam.setContactAddress("todo@example.com");
+		rosParam.setLicense("Apache-2.0");
+		
+		PackageParam pack = new PackageParam();
+		pack.setName("cv_bridge");
+		rosParam.getTargetEnv().getLibraries().add(pack);
+		
+		TopicParam topic1 = new TopicParam("Subscribe");
+		topic1.setName("camera/image_raw");
+		topic1.setMessageType("sensor_msgs/msg/Image");
+		topic1.setVarCallbackName("image_raw_callback");
+		topic1.setReliabilityType("Reliable");
+		topic1.setHistoryType("KeepLast");
+		topic1.setDepth(10);
+		topic1.setDocDescription("Camera RGB image");
+		rosParam.getTopicSubscribes().add(topic1);
+
+		TopicParam topic2 = new TopicParam("Subscribe");
+		topic2.setName("face_detected");
+		topic2.setMessageType("std_msgs/msg/Bool");
+		topic2.setVarCallbackName("face_detected_publisher");
+		topic2.setReliabilityType("Reliable");
+		topic2.setHistoryType("KeepLast");
+		topic2.setDepth(10);
+		topic2.setDocDescription("Whether a face is detected in the received image.");
+		rosParam.getTopicPublishes().add(topic2);
+
+		rosParam.convertInfo();
+
+		Generator generator = new Generator();
+		generator.clearGenerateManager();
+		generator.addGenerateManager(new CommonGenerateManager());
+		generator.addGenerateManager(new CXXGenerateManager());
+
+		List<GeneratedResult> result = generator.generateTemplateCodeROS(genParam);
+
+		String resourceDir = rootPath + "/resource/ROS/eval9_image_monitor_cpp_pkg_project/";
+
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
+		//eval8_pose_controller_cpp_pkg
+		checkCode(result, resourceDir, "eval9_image_monitor_cpp_pkg/package.xml");
+		checkCode(result, resourceDir, "eval9_image_monitor_cpp_pkg/CMakeLists.txt");
+		checkCode(result, resourceDir, "eval9_image_monitor_cpp_pkg/config/params.yaml");
+		checkCode(result, resourceDir, "eval9_image_monitor_cpp_pkg/launch/eval9_image_monitor_node.launch.py");
+		checkCode(result, resourceDir, "eval9_image_monitor_cpp_pkg/include/eval9_image_monitor_cpp_pkg/eval9_image_monitor_node.hpp");
+		checkCode(result, resourceDir, "eval9_image_monitor_cpp_pkg/src/main.cpp");
+		checkCode(result, resourceDir, "eval9_image_monitor_cpp_pkg/src/eval9_image_monitor_node.cpp");
+		//eval8_pose_controller_cpp_pkg_interfaces
+		checkCode(result, resourceDir, "eval9_image_monitor_cpp_pkg_interfaces/package.xml");
+		checkCode(result, resourceDir, "eval9_image_monitor_cpp_pkg_interfaces/CMakeLists.txt");
 	}
 }

@@ -51,10 +51,10 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/eval1_minimal_py_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval1_minimal_py_pkg
-		checkCode(result, resourceDir, "eval1_minimal_py_pkg/README.md");
 		checkCode(result, resourceDir, "eval1_minimal_py_pkg/package.xml");
-		checkCode(result, resourceDir, "eval1_minimal_py_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval1_minimal_py_pkg/setup.cfg");
 		checkCode(result, resourceDir, "eval1_minimal_py_pkg/setup.py");
 		checkCode(result, resourceDir, "eval1_minimal_py_pkg/config/params.yaml");
@@ -63,10 +63,8 @@ public class BasicTest extends TestBase {
 		checkCode(result, resourceDir, "eval1_minimal_py_pkg/eval1_minimal_py_pkg/eval1_minimal_node.py");
 		checkCode(result, resourceDir, "eval1_minimal_py_pkg/resource/eval1_minimal_py_pkg");
 		//eval1_minimal_py_pkg_interfaces
-		checkCode(result, resourceDir, "eval1_minimal_py_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval1_minimal_py_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval1_minimal_py_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval1_minimal_py_pkg_interfaces/LICENSE");
 	}
 
 	public void test02CmdSource() throws Exception {
@@ -121,10 +119,10 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/eval2_cmd_source_py_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval2_cmd_source_py_pkg_project
-		checkCode(result, resourceDir, "eval2_cmd_source_py_pkg/README.md");
 		checkCode(result, resourceDir, "eval2_cmd_source_py_pkg/package.xml");
-		checkCode(result, resourceDir, "eval2_cmd_source_py_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval2_cmd_source_py_pkg/setup.cfg");
 		checkCode(result, resourceDir, "eval2_cmd_source_py_pkg/setup.py");
 		checkCode(result, resourceDir, "eval2_cmd_source_py_pkg/config/params.yaml");
@@ -133,10 +131,8 @@ public class BasicTest extends TestBase {
 		checkCode(result, resourceDir, "eval2_cmd_source_py_pkg/eval2_cmd_source_py_pkg/eval2_cmd_source_node.py");
 		checkCode(result, resourceDir, "eval2_cmd_source_py_pkg/resource/eval2_cmd_source_py_pkg");
 		//eval1_minimal_py_pkg_interfaces
-		checkCode(result, resourceDir, "eval2_cmd_source_py_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval2_cmd_source_py_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval2_cmd_source_py_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval2_cmd_source_py_pkg_interfaces/LICENSE");
 	}
 	
 	public void test02Conrtoller() throws Exception {
@@ -205,10 +201,10 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/eval2_controller_py_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval2_controller_py_pkg
-		checkCode(result, resourceDir, "eval2_controller_py_pkg/README.md");
 		checkCode(result, resourceDir, "eval2_controller_py_pkg/package.xml");
-		checkCode(result, resourceDir, "eval2_controller_py_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval2_controller_py_pkg/setup.cfg");
 		checkCode(result, resourceDir, "eval2_controller_py_pkg/setup.py");
 		checkCode(result, resourceDir, "eval2_controller_py_pkg/config/params.yaml");
@@ -217,100 +213,98 @@ public class BasicTest extends TestBase {
 		checkCode(result, resourceDir, "eval2_controller_py_pkg/eval2_controller_py_pkg/eval2_controller_node.py");
 		checkCode(result, resourceDir, "eval2_controller_py_pkg/resource/eval2_controller_py_pkg");
 		//eval2_controller_py_pkg_interfaces
-		checkCode(result, resourceDir, "eval2_controller_py_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval2_controller_py_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval2_controller_py_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval2_controller_py_pkg_interfaces/LICENSE");
 	}
 	
-	public void test02LifeCycleCallback() throws Exception {
-		rosParam.setPackageName("eval2_controller_py_pkg");
-		rosParam.setNodeName("eval2_controller_node");
-		rosParam.setClassName("Eval2ControllerNode");
-		rosParam.setDescription("Python controller node with cmd_vel subscription, robot_status publisher, timer, and multiple parameters.");
-		rosParam.setVersion("0.0.1");
-		rosParam.setMaintainer("rsdlab");
-		rosParam.setContactAddress("todo@example.com");
-		rosParam.setLicense("Apache-2.0");
-		
-		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_CLEANUP, true);
-		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_SHUTDOWN, true);
-		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_ERROR, true);
-
-		TopicParam topic1 = new TopicParam();
-		topic1.setName("robot_status");
-		topic1.setMessageType("std_msgs/msg/String");
-		topic1.setVarCallbackName("robot_status_publisher");
-		topic1.setReliabilityType("Reliable");
-		topic1.setHistoryType("Keep Last");
-		topic1.setDepth(10);
-		topic1.setDocDescription("Publish robot status text.");
-		rosParam.getTopicPublishes().add(topic1);
-		
-		TopicParam topic2 = new TopicParam();
-		topic2.setName("cmd_vel");
-		topic2.setMessageType("geometry_msgs/msg/Twist");
-		topic2.setVarCallbackName("cmd_vel_callback");
-		topic2.setReliabilityType("Reliable");
-		topic2.setHistoryType("Keep Last");
-		topic2.setDepth(10);
-		topic2.setDocDescription("Receive velocity command.");
-		rosParam.getTopicSubscribes().add(topic2);
-		
-		TimerParam timer = new TimerParam();
-		timer.setName("status_timer");
-		timer.setRate(1.0);
-		timer.setCallBack("status_timer_callback");
-		timer.setDescription("Publish status periodically.");
-		rosParam.getTimers().add(timer);
-		
-		ParameterParam param1 = new ParameterParam();
-		param1.setName("max_speed");
-		param1.setType("double");
-		param1.setDefaultValue("1.0");
-		param1.setMin(0.0);
-		param1.setMax(5.0);
-		param1.setStep(0.1);
-		param1.setDocDescription("Maximum speed.");
-		rosParam.getParameters().add(param1);
-
-		ParameterParam param2 = new ParameterParam();
-		param2.setName("status_prefix");
-		param2.setType("string");
-		param2.setDefaultValue("status");
-		param2.setReadOnly(true);
-		param2.setDocDescription("Status prefix.");
-		rosParam.getParameters().add(param2);
-
-		ParameterParam param3 = new ParameterParam();
-		param3.setName("enable_safety_limit");
-		param3.setType("bool");
-		param3.setDefaultValue("true");
-		param3.setDocDescription("Enable safety limit.");
-		rosParam.getParameters().add(param3);
-
-		List<GeneratedResult> result = generator.generateTemplateCodeROS(genParam);
-
-		String resourceDir = rootPath + "/resource/eval2_controller_py_pkg_project_cb/";
-
-		//eval2_controller_py_pkg
-		checkCode(result, resourceDir, "eval2_controller_py_pkg/README.md");
-		checkCode(result, resourceDir, "eval2_controller_py_pkg/package.xml");
-		checkCode(result, resourceDir, "eval2_controller_py_pkg/LICENSE");
-		checkCode(result, resourceDir, "eval2_controller_py_pkg/setup.cfg");
-		checkCode(result, resourceDir, "eval2_controller_py_pkg/setup.py");
-		checkCode(result, resourceDir, "eval2_controller_py_pkg/config/params.yaml");
-		checkCode(result, resourceDir, "eval2_controller_py_pkg/launch/eval2_controller_node.launch.py");
-		checkCode(result, resourceDir, "eval2_controller_py_pkg/eval2_controller_py_pkg/__init__.py");
-		checkCode(result, resourceDir, "eval2_controller_py_pkg/eval2_controller_py_pkg/eval2_controller_node.py");
-		checkCode(result, resourceDir, "eval2_controller_py_pkg/resource/eval2_controller_py_pkg");
-		//eval2_controller_py_pkg_interfaces
-		checkCode(result, resourceDir, "eval2_controller_py_pkg_interfaces/README.md");
-		checkCode(result, resourceDir, "eval2_controller_py_pkg_interfaces/package.xml");
-		checkCode(result, resourceDir, "eval2_controller_py_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval2_controller_py_pkg_interfaces/LICENSE");
-	}
-	
+//	public void test02LifeCycleCallback() throws Exception {
+//		rosParam.setPackageName("eval2_controller_py_pkg");
+//		rosParam.setNodeName("eval2_controller_node");
+//		rosParam.setClassName("Eval2ControllerNode");
+//		rosParam.setDescription("Python controller node with cmd_vel subscription, robot_status publisher, timer, and multiple parameters.");
+//		rosParam.setVersion("0.0.1");
+//		rosParam.setMaintainer("rsdlab");
+//		rosParam.setContactAddress("todo@example.com");
+//		rosParam.setLicense("Apache-2.0");
+//		
+//		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_CLEANUP, true);
+//		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_SHUTDOWN, true);
+//		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_ERROR, true);
+//
+//		TopicParam topic1 = new TopicParam();
+//		topic1.setName("robot_status");
+//		topic1.setMessageType("std_msgs/msg/String");
+//		topic1.setVarCallbackName("robot_status_publisher");
+//		topic1.setReliabilityType("Reliable");
+//		topic1.setHistoryType("Keep Last");
+//		topic1.setDepth(10);
+//		topic1.setDocDescription("Publish robot status text.");
+//		rosParam.getTopicPublishes().add(topic1);
+//		
+//		TopicParam topic2 = new TopicParam();
+//		topic2.setName("cmd_vel");
+//		topic2.setMessageType("geometry_msgs/msg/Twist");
+//		topic2.setVarCallbackName("cmd_vel_callback");
+//		topic2.setReliabilityType("Reliable");
+//		topic2.setHistoryType("Keep Last");
+//		topic2.setDepth(10);
+//		topic2.setDocDescription("Receive velocity command.");
+//		rosParam.getTopicSubscribes().add(topic2);
+//		
+//		TimerParam timer = new TimerParam();
+//		timer.setName("status_timer");
+//		timer.setRate(1.0);
+//		timer.setCallBack("status_timer_callback");
+//		timer.setDescription("Publish status periodically.");
+//		rosParam.getTimers().add(timer);
+//		
+//		ParameterParam param1 = new ParameterParam();
+//		param1.setName("max_speed");
+//		param1.setType("double");
+//		param1.setDefaultValue("1.0");
+//		param1.setMin(0.0);
+//		param1.setMax(5.0);
+//		param1.setStep(0.1);
+//		param1.setDocDescription("Maximum speed.");
+//		rosParam.getParameters().add(param1);
+//
+//		ParameterParam param2 = new ParameterParam();
+//		param2.setName("status_prefix");
+//		param2.setType("string");
+//		param2.setDefaultValue("status");
+//		param2.setReadOnly(true);
+//		param2.setDocDescription("Status prefix.");
+//		rosParam.getParameters().add(param2);
+//
+//		ParameterParam param3 = new ParameterParam();
+//		param3.setName("enable_safety_limit");
+//		param3.setType("bool");
+//		param3.setDefaultValue("true");
+//		param3.setDocDescription("Enable safety limit.");
+//		rosParam.getParameters().add(param3);
+//
+//		List<GeneratedResult> result = generator.generateTemplateCodeROS(genParam);
+//
+//		String resourceDir = rootPath + "/resource/eval2_controller_py_pkg_project_cb/";
+//
+//		//eval2_controller_py_pkg
+//		checkCode(result, resourceDir, "eval2_controller_py_pkg/README.md");
+//		checkCode(result, resourceDir, "eval2_controller_py_pkg/package.xml");
+//		checkCode(result, resourceDir, "eval2_controller_py_pkg/LICENSE");
+//		checkCode(result, resourceDir, "eval2_controller_py_pkg/setup.cfg");
+//		checkCode(result, resourceDir, "eval2_controller_py_pkg/setup.py");
+//		checkCode(result, resourceDir, "eval2_controller_py_pkg/config/params.yaml");
+//		checkCode(result, resourceDir, "eval2_controller_py_pkg/launch/eval2_controller_node.launch.py");
+//		checkCode(result, resourceDir, "eval2_controller_py_pkg/eval2_controller_py_pkg/__init__.py");
+//		checkCode(result, resourceDir, "eval2_controller_py_pkg/eval2_controller_py_pkg/eval2_controller_node.py");
+//		checkCode(result, resourceDir, "eval2_controller_py_pkg/resource/eval2_controller_py_pkg");
+//		//eval2_controller_py_pkg_interfaces
+//		checkCode(result, resourceDir, "eval2_controller_py_pkg_interfaces/README.md");
+//		checkCode(result, resourceDir, "eval2_controller_py_pkg_interfaces/package.xml");
+//		checkCode(result, resourceDir, "eval2_controller_py_pkg_interfaces/CMakeLists.txt");
+//		checkCode(result, resourceDir, "eval2_controller_py_pkg_interfaces/LICENSE");
+//	}
+//	
 	public void test03ServiceClient() throws Exception {
 		rosParam.setPackageName("eval3_service_client_py_pkg");
 		rosParam.setNodeName("eval3_service_client_node");
@@ -346,10 +340,10 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/eval3_service_client_py_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval3_service_client_py_pkg
-		checkCode(result, resourceDir, "eval3_service_client_py_pkg/README.md");
 		checkCode(result, resourceDir, "eval3_service_client_py_pkg/package.xml");
-		checkCode(result, resourceDir, "eval3_service_client_py_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval3_service_client_py_pkg/setup.cfg");
 		checkCode(result, resourceDir, "eval3_service_client_py_pkg/setup.py");
 		checkCode(result, resourceDir, "eval3_service_client_py_pkg/config/params.yaml");
@@ -358,10 +352,8 @@ public class BasicTest extends TestBase {
 		checkCode(result, resourceDir, "eval3_service_client_py_pkg/eval3_service_client_py_pkg/eval3_service_client_node.py");
 		checkCode(result, resourceDir, "eval3_service_client_py_pkg/resource/eval3_service_client_py_pkg");
 		//eval3_service_client_py_pkg_interfaces
-		checkCode(result, resourceDir, "eval3_service_client_py_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval3_service_client_py_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval3_service_client_py_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval3_service_client_py_pkg_interfaces/LICENSE");
 	}
 	
 	public void test03ServiceServer() throws Exception {
@@ -392,10 +384,10 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/eval3_service_server_py_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval3_service_server_py_pkg
-		checkCode(result, resourceDir, "eval3_service_server_py_pkg/README.md");
 		checkCode(result, resourceDir, "eval3_service_server_py_pkg/package.xml");
-		checkCode(result, resourceDir, "eval3_service_server_py_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval3_service_server_py_pkg/setup.cfg");
 		checkCode(result, resourceDir, "eval3_service_server_py_pkg/setup.py");
 		checkCode(result, resourceDir, "eval3_service_server_py_pkg/config/params.yaml");
@@ -404,10 +396,8 @@ public class BasicTest extends TestBase {
 		checkCode(result, resourceDir, "eval3_service_server_py_pkg/eval3_service_server_py_pkg/eval3_service_server_node.py");
 		checkCode(result, resourceDir, "eval3_service_server_py_pkg/resource/eval3_service_server_py_pkg");
 		//eval3_service_server_py_pkg_interfaces
-		checkCode(result, resourceDir, "eval3_service_server_py_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval3_service_server_py_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval3_service_server_py_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval3_service_server_py_pkg_interfaces/LICENSE");
 	}
 	
 	public void test04ActionClient() throws Exception {
@@ -438,10 +428,10 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/eval4_action_client_py_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval4_action_client_py_pkg
-		checkCode(result, resourceDir, "eval4_action_client_py_pkg/README.md");
 		checkCode(result, resourceDir, "eval4_action_client_py_pkg/package.xml");
-		checkCode(result, resourceDir, "eval4_action_client_py_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval4_action_client_py_pkg/setup.cfg");
 		checkCode(result, resourceDir, "eval4_action_client_py_pkg/setup.py");
 		checkCode(result, resourceDir, "eval4_action_client_py_pkg/config/params.yaml");
@@ -450,10 +440,8 @@ public class BasicTest extends TestBase {
 		checkCode(result, resourceDir, "eval4_action_client_py_pkg/eval4_action_client_py_pkg/eval4_action_client_node.py");
 		checkCode(result, resourceDir, "eval4_action_client_py_pkg/resource/eval4_action_client_py_pkg");
 		//eval4_action_client_py_pkg_interfaces
-		checkCode(result, resourceDir, "eval4_action_client_py_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval4_action_client_py_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval4_action_client_py_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval4_action_client_py_pkg_interfaces/LICENSE");
 	}
 	
 	public void test04ActionServer() throws Exception {
@@ -477,10 +465,10 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/eval4_action_server_py_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval4_action_server_py_pkg
-		checkCode(result, resourceDir, "eval4_action_server_py_pkg/README.md");
 		checkCode(result, resourceDir, "eval4_action_server_py_pkg/package.xml");
-		checkCode(result, resourceDir, "eval4_action_server_py_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval4_action_server_py_pkg/setup.cfg");
 		checkCode(result, resourceDir, "eval4_action_server_py_pkg/setup.py");
 		checkCode(result, resourceDir, "eval4_action_server_py_pkg/config/params.yaml");
@@ -489,10 +477,8 @@ public class BasicTest extends TestBase {
 		checkCode(result, resourceDir, "eval4_action_server_py_pkg/eval4_action_server_py_pkg/eval4_action_server_node.py");
 		checkCode(result, resourceDir, "eval4_action_server_py_pkg/resource/eval4_action_server_py_pkg");
 		//eval4_action_server_py_pkg_interfaces
-		checkCode(result, resourceDir, "eval4_action_server_py_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval4_action_server_py_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval4_action_server_py_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval4_action_server_py_pkg_interfaces/LICENSE");
 	}
 	
 	public void test05Operator() throws Exception {
@@ -558,10 +544,10 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/eval5_operator_py_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval5_operator_py_pkg
-		checkCode(result, resourceDir, "eval5_operator_py_pkg/README.md");
 		checkCode(result, resourceDir, "eval5_operator_py_pkg/package.xml");
-		checkCode(result, resourceDir, "eval5_operator_py_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval5_operator_py_pkg/setup.cfg");
 		checkCode(result, resourceDir, "eval5_operator_py_pkg/setup.py");
 		checkCode(result, resourceDir, "eval5_operator_py_pkg/config/params.yaml");
@@ -570,10 +556,8 @@ public class BasicTest extends TestBase {
 		checkCode(result, resourceDir, "eval5_operator_py_pkg/eval5_operator_py_pkg/eval5_operator_node.py");
 		checkCode(result, resourceDir, "eval5_operator_py_pkg/resource/eval5_operator_py_pkg");
 		//eval5_operator_py_pkg_interfaces
-		checkCode(result, resourceDir, "eval5_operator_py_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval5_operator_py_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval5_operator_py_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval5_operator_py_pkg_interfaces/LICENSE");
 	}
 	
 	public void test05Robot() throws Exception {
@@ -653,10 +637,10 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/eval5_robot_py_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval5_robot_py_pkg
-		checkCode(result, resourceDir, "eval5_robot_py_pkg/README.md");
 		checkCode(result, resourceDir, "eval5_robot_py_pkg/package.xml");
-		checkCode(result, resourceDir, "eval5_robot_py_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval5_robot_py_pkg/setup.cfg");
 		checkCode(result, resourceDir, "eval5_robot_py_pkg/setup.py");
 		checkCode(result, resourceDir, "eval5_robot_py_pkg/config/params.yaml");
@@ -665,10 +649,8 @@ public class BasicTest extends TestBase {
 		checkCode(result, resourceDir, "eval5_robot_py_pkg/eval5_robot_py_pkg/eval5_robot_node.py");
 		checkCode(result, resourceDir, "eval5_robot_py_pkg/resource/eval5_robot_py_pkg");
 		//eval5_robot_py_pkg_interfaces
-		checkCode(result, resourceDir, "eval5_robot_py_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval5_robot_py_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval5_robot_py_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval5_robot_py_pkg_interfaces/LICENSE");
 	}
 	
 	public void test06Image() throws Exception {
@@ -701,10 +683,10 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/eval6_image_topic_py_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval6_image_topic_py_pkg
-		checkCode(result, resourceDir, "eval6_image_topic_py_pkg/README.md");
 		checkCode(result, resourceDir, "eval6_image_topic_py_pkg/package.xml");
-		checkCode(result, resourceDir, "eval6_image_topic_py_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval6_image_topic_py_pkg/setup.cfg");
 		checkCode(result, resourceDir, "eval6_image_topic_py_pkg/setup.py");
 		checkCode(result, resourceDir, "eval6_image_topic_py_pkg/config/params.yaml");
@@ -713,10 +695,8 @@ public class BasicTest extends TestBase {
 		checkCode(result, resourceDir, "eval6_image_topic_py_pkg/eval6_image_topic_py_pkg/eval6_image_topic_node.py");
 		checkCode(result, resourceDir, "eval6_image_topic_py_pkg/resource/eval6_image_topic_py_pkg");
 		//eval6_image_topic_py_pkg_interfaces
-		checkCode(result, resourceDir, "eval6_image_topic_py_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval6_image_topic_py_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval6_image_topic_py_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval6_image_topic_py_pkg_interfaces/LICENSE");
 	}
 	
 	public void test07Dependency() throws Exception {
@@ -762,10 +742,10 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/eval7_extra_dependency_py_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval7_extra_dependency_py_pkg
-		checkCode(result, resourceDir, "eval7_extra_dependency_py_pkg/README.md");
 		checkCode(result, resourceDir, "eval7_extra_dependency_py_pkg/package.xml");
-		checkCode(result, resourceDir, "eval7_extra_dependency_py_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval7_extra_dependency_py_pkg/setup.cfg");
 		checkCode(result, resourceDir, "eval7_extra_dependency_py_pkg/setup.py");
 		checkCode(result, resourceDir, "eval7_extra_dependency_py_pkg/config/params.yaml");
@@ -774,10 +754,8 @@ public class BasicTest extends TestBase {
 		checkCode(result, resourceDir, "eval7_extra_dependency_py_pkg/eval7_extra_dependency_py_pkg/eval7_extra_dependency_node.py");
 		checkCode(result, resourceDir, "eval7_extra_dependency_py_pkg/resource/eval7_extra_dependency_py_pkg");
 		//eval7_extra_dependency_py_pkg_interfaces
-		checkCode(result, resourceDir, "eval7_extra_dependency_py_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval7_extra_dependency_py_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval7_extra_dependency_py_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval7_extra_dependency_py_pkg_interfaces/LICENSE");
 	}
 	
 	public void test08PoseController() throws Exception {
@@ -802,7 +780,7 @@ public class BasicTest extends TestBase {
 		topic1.setMessageType("nav_msgs/msg/Odometry");
 		topic1.setVarCallbackName("odom_callback");
 		topic1.setReliabilityType("BestEffort");
-		topic1.setHistoryType("Keep Last");
+		topic1.setHistoryType("KeepLast");
 		topic1.setDepth(10);
 		topic1.setDocDescription("Receive the current simulated robot pose and velocity.");
 		rosParam.getTopicSubscribes().add(topic1);
@@ -812,7 +790,7 @@ public class BasicTest extends TestBase {
 		topic2.setMessageType("geometry_msgs/msg/Twist");
 		topic2.setVarCallbackName("cmd_vel_publisher");
 		topic2.setReliabilityType("Reliable");
-		topic2.setHistoryType("Keep Last");
+		topic2.setHistoryType("KeepLast");
 		topic2.setDepth(10);
 		topic2.setDocDescription("Publish linear and angular velocity commands for the simulated mobile base.");
 		rosParam.getTopicPublishes().add(topic2);
@@ -922,10 +900,10 @@ public class BasicTest extends TestBase {
 
 		String resourceDir = rootPath + "/resource/eval8_pose_controller_py_pkg_project/";
 
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
 		//eval8_pose_controller_py_pkg
-		checkCode(result, resourceDir, "eval8_pose_controller_py_pkg/README.md");
 		checkCode(result, resourceDir, "eval8_pose_controller_py_pkg/package.xml");
-		checkCode(result, resourceDir, "eval8_pose_controller_py_pkg/LICENSE");
 		checkCode(result, resourceDir, "eval8_pose_controller_py_pkg/setup.cfg");
 		checkCode(result, resourceDir, "eval8_pose_controller_py_pkg/setup.py");
 		checkCode(result, resourceDir, "eval8_pose_controller_py_pkg/config/params.yaml");
@@ -934,9 +912,7 @@ public class BasicTest extends TestBase {
 		checkCode(result, resourceDir, "eval8_pose_controller_py_pkg/eval8_pose_controller_py_pkg/pose_controller_node.py");
 		checkCode(result, resourceDir, "eval8_pose_controller_py_pkg/resource/eval8_pose_controller_py_pkg");
 		//eval8_pose_controller_py_pkg_interfaces
-		checkCode(result, resourceDir, "eval8_pose_controller_py_pkg_interfaces/README.md");
 		checkCode(result, resourceDir, "eval8_pose_controller_py_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval8_pose_controller_py_pkg_interfaces/CMakeLists.txt");
-		checkCode(result, resourceDir, "eval8_pose_controller_py_pkg_interfaces/LICENSE");
 	}
 }

@@ -8,6 +8,11 @@ find_package(ament_cmake REQUIRED)
 # ament_export_dependencies(rosidl_default_runtime)
 
 install(DIRECTORY msg srv action DESTINATION share/${PROJECT_NAME})
-install(FILES LICENSE README.md DESTINATION share/${PROJECT_NAME})
+install(
+  FILES
+    "${CMAKE_CURRENT_SOURCE_DIR}/../LICENSE"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../README.md"
+  DESTINATION share/${PROJECT_NAME}
+)
 
 ament_package()

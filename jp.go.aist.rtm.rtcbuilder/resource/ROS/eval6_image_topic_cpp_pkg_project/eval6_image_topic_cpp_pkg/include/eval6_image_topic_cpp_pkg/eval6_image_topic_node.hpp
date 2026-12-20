@@ -1,10 +1,10 @@
 #ifndef EVAL6_IMAGE_TOPIC_CPP_PKG__EVAL6_IMAGE_TOPIC_NODE_HPP_
 #define EVAL6_IMAGE_TOPIC_CPP_PKG__EVAL6_IMAGE_TOPIC_NODE_HPP_
 
+#include "sensor_msgs/msg/image.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include "rclcpp_lifecycle/lifecycle_node.hpp"
 #include "rclcpp_lifecycle/lifecycle_publisher.hpp"
-#include "sensor_msgs/msg/image.hpp"
 #include <future>
 #include <memory>
 #include <string>

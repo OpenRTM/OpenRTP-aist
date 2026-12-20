@@ -1,10 +1,10 @@
 #ifndef EVAL7_EXTRA_DEPENDENCY_CPP_PKG__EVAL7_EXTRA_DEPENDENCY_NODE_HPP_
 #define EVAL7_EXTRA_DEPENDENCY_CPP_PKG__EVAL7_EXTRA_DEPENDENCY_NODE_HPP_
 
+#include "std_msgs/msg/string.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include "rclcpp_lifecycle/lifecycle_node.hpp"
 #include "rclcpp_lifecycle/lifecycle_publisher.hpp"
-#include "std_msgs/msg/string.hpp"
 #include <future>
 #include <memory>
 #include <string>

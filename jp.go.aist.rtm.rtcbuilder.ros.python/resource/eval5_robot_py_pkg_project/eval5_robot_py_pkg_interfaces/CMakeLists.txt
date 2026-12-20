@@ -19,6 +19,11 @@ rosidl_generate_interfaces(${PROJECT_NAME}
 )
 
 install(DIRECTORY msg srv action DESTINATION share/${PROJECT_NAME})
-install(FILES LICENSE README.md DESTINATION share/${PROJECT_NAME})
+install(
+  FILES
+    "${CMAKE_CURRENT_SOURCE_DIR}/../LICENSE"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../README.md"
+  DESTINATION share/${PROJECT_NAME}
+)
 
 ament_package()

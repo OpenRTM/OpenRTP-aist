@@ -55,7 +55,7 @@ public class PythonCommonGenerateManager extends CommonGenerateManager {
 	@Override
 	public GeneratedResult generateREADME(Map<String, Object> contextMap) {
 		ROSParam rosParam = (ROSParam) contextMap.get("rosParam");
-		String outfile = rosParam.getPackageName() + "/README.md";
+		String outfile = "README.md";
 		String infile = "common/README.vsl";
 		return generatePython(infile, outfile, contextMap);
 	}
