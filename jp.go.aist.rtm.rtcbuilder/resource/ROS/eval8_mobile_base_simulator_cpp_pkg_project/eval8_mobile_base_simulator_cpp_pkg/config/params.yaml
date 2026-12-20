@@ -30,9 +30,9 @@ mobile_base_simulator_node:
 
     # Parameter: max_path_points
     # Type: int
-    # Min: 1.0
-    # Max: 10000.0
-    # Step: 1.0
+    # Min: 1
+    # Max: 10000
+    # Step: 1
     max_path_points: 1000
 
     # Parameter: odom_frame_id

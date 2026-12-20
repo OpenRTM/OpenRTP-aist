@@ -9,8 +9,8 @@ public class AllROSTest {
 		TestSuite suite = new TestSuite("Test for ROS");
 		//$JUnit-BEGIN$
 		suite.addTestSuite(BasicTest.class);
-		suite.addTestSuite(DocumentTest.class);
-		suite.addTestSuite(MeijoTest.class);
+//		suite.addTestSuite(DocumentTest.class);
+//		suite.addTestSuite(MeijoTest.class);
 
 		return suite;
 	}

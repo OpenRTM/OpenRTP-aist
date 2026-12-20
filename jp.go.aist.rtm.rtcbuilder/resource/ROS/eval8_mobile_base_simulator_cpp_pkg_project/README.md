@@ -146,7 +146,7 @@ None.
 | initial_y | double | 0.0 | -100.0 | 100.0 | 0.1 | true | - |
 | initial_yaw | double | 0.0 | -3.14159 | 3.14159 | 0.01 | true | - |
 | cmd_vel_timeout_sec | double | 0.5 | 0.05 | 10.0 | 0.05 | false | - |
-| max_path_points | int | 1000 | 1.0 | 10000.0 | 1.0 | false | - |
+| max_path_points | int | 1000 | 1 | 10000 | 1 | false | - |
 | odom_frame_id | string | odom | - | - | - | true | - |
 | base_frame_id | string | base_link | - | - | - | true | - |
 

@@ -1,0 +1,44 @@
+mobile_base_simulator_node:
+  ros__parameters:
+    # Parameter: initial_x
+    # Type: double
+    # Min: -100.0
+    # Max: 100.0
+    # Step: 0.1
+    initial_x: 0.0
+
+    # Parameter: initial_y
+    # Type: double
+    # Min: -100.0
+    # Max: 100.0
+    # Step: 0.1
+    initial_y: 0.0
+
+    # Parameter: initial_yaw
+    # Type: double
+    # Min: -3.14159
+    # Max: 3.14159
+    # Step: 0.01
+    initial_yaw: 0.0
+
+    # Parameter: cmd_vel_timeout_sec
+    # Type: double
+    # Min: 0.05
+    # Max: 10.0
+    # Step: 0.05
+    cmd_vel_timeout_sec: 0.5
+
+    # Parameter: max_path_points
+    # Type: int
+    # Min: 1
+    # Max: 10000
+    # Step: 1
+    max_path_points: 1000
+
+    # Parameter: odom_frame_id
+    # Type: string
+    odom_frame_id: "odom"
+
+    # Parameter: base_frame_id
+    # Type: string
+    base_frame_id: "base_link"

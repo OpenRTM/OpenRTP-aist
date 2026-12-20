@@ -915,4 +915,391 @@ public class BasicTest extends TestBase {
 		checkCode(result, resourceDir, "eval8_pose_controller_py_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval8_pose_controller_py_pkg_interfaces/CMakeLists.txt");
 	}
+	
+	public void test08MissionManager() throws Exception {
+		rosParam.setPackageName("eval8_mission_manager_py_pkg");
+		rosParam.setNodeName("mission_manager_node");
+		rosParam.setClassName("MissionManagerNode");
+		rosParam.setDescription("Lifecycle mission manager that starts a configured mobile robot navigation mission through the MoveToPose action.");
+		rosParam.setVersion("0.0.1");
+		rosParam.setCategory("Controller");
+		rosParam.setMaintainer("rsdlab");
+		rosParam.setContactAddress("todo@example.com");
+		rosParam.setLicense("LGPL-3.0");
+		
+		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_CLEANUP, true);
+		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_SHUTDOWN, true);
+		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_ERROR, true);
+		
+		ServiceParam service = new ServiceParam();
+		service.setName("start_mission");
+		service.setType("std_srvs/srv/Trigger");
+		service.setVarCallbackName("start_mission");
+		service.setDocDescription("Start the configured move-to-pose mission.");
+		rosParam.getServiceServers().add(service);
+		
+		ActionParam action = new ActionParam();
+		action.setName("move_to_pose");
+		action.setType("eval8_pose_controller_py_pkg_interfaces/action/MoveToPose");
+		action.setCallbackName("send_move_to_pose_goal");
+		action.setDocDescription("Send a target pose goal to the pose controller.");
+		rosParam.getActionClients().add(action);
+		
+		ParameterParam param1 = new ParameterParam();
+		param1.setName("target_x");
+		param1.setType("double");
+		param1.setDefaultValue("2.0");
+		param1.setMin(-100.0);
+		param1.setMax(100.0);
+		param1.setStep(0.1);
+		param1.setReadOnly(false);
+		rosParam.getParameters().add(param1);
+		
+		ParameterParam param2 = new ParameterParam();
+		param2.setName("target_y");
+		param2.setType("double");
+		param2.setDefaultValue("1.0");
+		param2.setMin(-100.0);
+		param2.setMax(100.0);
+		param2.setStep(0.1);
+		param2.setReadOnly(false);
+		rosParam.getParameters().add(param2);
+
+		ParameterParam param3 = new ParameterParam();
+		param3.setName("target_yaw");
+		param3.setType("double");
+		param3.setDefaultValue("0.0");
+		param3.setMin(-3.14159);
+		param3.setMax(3.14159);
+		param3.setStep(0.01);
+		param3.setReadOnly(false);
+		rosParam.getParameters().add(param3);
+
+		ParameterParam param4 = new ParameterParam();
+		param4.setName("goal_timeout_sec");
+		param4.setType("double");
+		param4.setDefaultValue("30.0");
+		param4.setMin(0.1);
+		param4.setMax(300.0);
+		param4.setStep(0.1);
+		param4.setReadOnly(false);
+		rosParam.getParameters().add(param4);
+		
+		rosParam.convertInfo();
+		
+		List<GeneratedResult> result = generator.generateTemplateCodeROS(genParam);
+
+		String resourceDir = rootPath + "/resource/eval8_mission_manager_py_pkg_project/";
+
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
+		//eval8_pose_controller_py_pkg
+		checkCode(result, resourceDir, "eval8_mission_manager_py_pkg/package.xml");
+		checkCode(result, resourceDir, "eval8_mission_manager_py_pkg/setup.cfg");
+		checkCode(result, resourceDir, "eval8_mission_manager_py_pkg/setup.py");
+		checkCode(result, resourceDir, "eval8_mission_manager_py_pkg/config/params.yaml");
+		checkCode(result, resourceDir, "eval8_mission_manager_py_pkg/launch/mission_manager_node.launch.py");
+		checkCode(result, resourceDir, "eval8_mission_manager_py_pkg/eval8_mission_manager_py_pkg/__init__.py");
+		checkCode(result, resourceDir, "eval8_mission_manager_py_pkg/eval8_mission_manager_py_pkg/mission_manager_node.py");
+		checkCode(result, resourceDir, "eval8_mission_manager_py_pkg/resource/eval8_mission_manager_py_pkg");
+		//eval8_pose_controller_py_pkg_interfaces
+		checkCode(result, resourceDir, "eval8_mission_manager_py_pkg_interfaces/package.xml");
+		checkCode(result, resourceDir, "eval8_mission_manager_py_pkg_interfaces/CMakeLists.txt");
+	}
+	
+	public void test08MobileBaseSimulator() throws Exception {
+		rosParam.setPackageName("eval8_mobile_base_simulator_py_pkg");
+		rosParam.setNodeName("mobile_base_simulator_node");
+		rosParam.setClassName("MobileBaseSimulatorNode");
+		rosParam.setDescription("Lifecycle mobile base simulator that integrates velocity commands and publishes odometry and robot path data.");
+		rosParam.setVersion("0.0.1");
+		rosParam.setCategory("Controller");
+		rosParam.setMaintainer("rsdlab");
+		rosParam.setContactAddress("todo@example.com");
+		rosParam.setLicense("MIT");
+		
+		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_CLEANUP, true);
+		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_SHUTDOWN, true);
+		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_ERROR, true);
+		
+		TopicParam topic1 = new TopicParam("Subscribe");
+		topic1.setName("cmd_vel");
+		topic1.setMessageType("geometry_msgs/msg/Twist");
+		topic1.setVarCallbackName("cmd_vel_callback");
+		topic1.setReliabilityType("Reliable");
+		topic1.setHistoryType("KeepLast");
+		topic1.setDepth(10);
+		topic1.setDocDescription("Receive linear and angular velocity commands.");
+		rosParam.getTopicSubscribes().add(topic1);
+
+		TopicParam topic2 = new TopicParam("Publish");
+		topic2.setName("odom");
+		topic2.setMessageType("nav_msgs/msg/Odometry");
+		topic2.setVarCallbackName("odom_publisher");
+		topic2.setReliabilityType("Best_Effort");
+		topic2.setHistoryType("KeepLast");
+		topic2.setDepth(10);
+		topic2.setDocDescription("Publish the simulated robot pose and velocity.");
+		rosParam.getTopicPublishes().add(topic2);
+
+		TopicParam topic3 = new TopicParam("Publish");
+		topic3.setName("robot_path");
+		topic3.setMessageType("nav_msgs/msg/Path");
+		topic3.setVarCallbackName("robot_path_publisher");
+		topic3.setReliabilityType("Reliable");
+		topic3.setHistoryType("KeepLast");
+		topic3.setDepth(5);
+		topic3.setDocDescription("Publish the simulated robot trajectory as a bounded path.");
+		rosParam.getTopicPublishes().add(topic3);
+		
+		ServiceParam service = new ServiceParam();
+		service.setName("reset_pose");
+		service.setType("std_srvs/srv/Trigger");
+		service.setVarCallbackName("reset_pose");
+		service.setDocDescription("Reset the simulated robot pose and trajectory.");
+		rosParam.getServiceServers().add(service);
+		
+		ParameterParam param1 = new ParameterParam();
+		param1.setName("initial_x");
+		param1.setType("double");
+		param1.setDefaultValue("0.0");
+		param1.setMin(-100.0);
+		param1.setMax(100.0);
+		param1.setStep(0.1);
+		param1.setReadOnly(true);
+		rosParam.getParameters().add(param1);
+		
+		ParameterParam param2 = new ParameterParam();
+		param2.setName("initial_y");
+		param2.setType("double");
+		param2.setDefaultValue("0.0");
+		param2.setMin(-100.0);
+		param2.setMax(100.0);
+		param2.setStep(0.1);
+		param2.setReadOnly(true);
+		rosParam.getParameters().add(param2);
+
+		ParameterParam param3 = new ParameterParam();
+		param3.setName("initial_yaw");
+		param3.setType("double");
+		param3.setDefaultValue("0.0");
+		param3.setMin(-3.14159);
+		param3.setMax(3.14159);
+		param3.setStep(0.01);
+		param3.setReadOnly(true);
+		rosParam.getParameters().add(param3);
+
+		ParameterParam param4 = new ParameterParam();
+		param4.setName("cmd_vel_timeout_sec");
+		param4.setType("double");
+		param4.setDefaultValue("0.5");
+		param4.setMin(0.05);
+		param4.setMax(10.0);
+		param4.setStep(0.05);
+		param4.setReadOnly(false);
+		rosParam.getParameters().add(param4);
+		
+		ParameterParam param5 = new ParameterParam();
+		param5.setName("max_path_points");
+		param5.setType("int");
+		param5.setDefaultValue("1000");
+		param5.setMin(1.0);
+		param5.setMax(10000.0);
+		param5.setStep(1.0);
+		param5.setReadOnly(false);
+		rosParam.getParameters().add(param5);
+		
+		ParameterParam param6 = new ParameterParam();
+		param6.setName("odom_frame_id");
+		param6.setType("string");
+		param6.setDefaultValue("odom");
+		param6.setReadOnly(true);
+		rosParam.getParameters().add(param6);
+		
+		ParameterParam param7 = new ParameterParam();
+		param7.setName("base_frame_id");
+		param7.setType("string");
+		param7.setDefaultValue("base_link");
+		param7.setReadOnly(true);
+		rosParam.getParameters().add(param7);
+		
+		TimerParam timer = new TimerParam();
+		timer.setName("simulation_timer");
+		timer.setRate(0.02);
+		timer.setCallBack("simulation_timer_callback");
+		timer.setDescription("Integrate the latest velocity command and publish simulated odometry.");
+		rosParam.getTimers().add(timer);
+
+		TimerParam timer2 = new TimerParam();
+		timer2.setName("path_publish_timer");
+		timer2.setRate(0.2);
+		timer2.setCallBack("path_publish_timer_callback");
+		timer2.setDescription("Publish the accumulated simulated robot path.");
+		rosParam.getTimers().add(timer2);
+
+		rosParam.convertInfo();
+
+		List<GeneratedResult> result = generator.generateTemplateCodeROS(genParam);
+
+		String resourceDir = rootPath + "/resource/eval8_mobile_base_simulator_py_pkg_project/";
+
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
+		//eval8_pose_controller_py_pkg
+		checkCode(result, resourceDir, "eval8_mobile_base_simulator_py_pkg/package.xml");
+		checkCode(result, resourceDir, "eval8_mobile_base_simulator_py_pkg/setup.cfg");
+		checkCode(result, resourceDir, "eval8_mobile_base_simulator_py_pkg/setup.py");
+		checkCode(result, resourceDir, "eval8_mobile_base_simulator_py_pkg/config/params.yaml");
+		checkCode(result, resourceDir, "eval8_mobile_base_simulator_py_pkg/launch/mobile_base_simulator_node.launch.py");
+		checkCode(result, resourceDir, "eval8_mobile_base_simulator_py_pkg/eval8_mobile_base_simulator_py_pkg/__init__.py");
+		checkCode(result, resourceDir, "eval8_mobile_base_simulator_py_pkg/eval8_mobile_base_simulator_py_pkg/mobile_base_simulator_node.py");
+		checkCode(result, resourceDir, "eval8_mobile_base_simulator_py_pkg/resource/eval8_mobile_base_simulator_py_pkg");
+		//eval8_pose_controller_py_pkg_interfaces
+		checkCode(result, resourceDir, "eval8_mobile_base_simulator_py_pkg_interfaces/package.xml");
+		checkCode(result, resourceDir, "eval8_mobile_base_simulator_py_pkg_interfaces/CMakeLists.txt");
+	}
+	
+	public void test09CameraPublisher() throws Exception {
+		rosParam.setPackageName("eval9_camera_publisher_py_pkg");
+		rosParam.setNodeName("eval9_camera_publisher_node");
+		rosParam.setClassName("Eval9CameraPublisherNode");
+		rosParam.setDescription("Capture and publish images from the built-in RGB camera.");
+		rosParam.setVersion("0.0.1");
+		rosParam.setCategory("Sensor");
+		rosParam.setMaintainer("rsdlab");
+		rosParam.setContactAddress("todo@example.com");
+		rosParam.setLicense("Apache-2.0");
+		
+		PackageParam pack = new PackageParam();
+		pack.setName("cv_bridge");
+		rosParam.getTargetEnv().getLibraries().add(pack);
+
+		rosParam.setActionImplemented(IRtcBuilderConstantsROS.ACTIVITY_CLEANUP, true);
+		
+		TimerParam timer = new TimerParam();
+		timer.setName("capture_timer");
+		timer.setRate(0.1);
+		timer.setCallBack("capture_timer_callback");
+		timer.setDescription("Capture frame");
+		rosParam.getTimers().add(timer);
+
+		TopicParam topic1 = new TopicParam("Subscribe");
+		topic1.setName("camera/image_raw");
+		topic1.setMessageType("sensor_msgs/msg/Image");
+		topic1.setVarCallbackName("image_raw_publisher");
+		topic1.setReliabilityType("Reliable");
+		topic1.setHistoryType("KeepLast");
+		topic1.setDepth(10);
+		topic1.setDocDescription("Camera RGB image");
+		topic1.setDocOccurrence("10 Hz");
+		rosParam.getTopicPublishes().add(topic1);
+
+		ParameterParam param1 = new ParameterParam();
+		param1.setName("camera_index");
+		param1.setType("int");
+		param1.setDefaultValue("0");
+		param1.setReadOnly(true);
+		rosParam.getParameters().add(param1);
+		
+		ParameterParam param2 = new ParameterParam();
+		param2.setName("image_width");
+		param2.setType("int");
+		param2.setDefaultValue("640");
+		param2.setReadOnly(true);
+		rosParam.getParameters().add(param2);
+
+		ParameterParam param3 = new ParameterParam();
+		param3.setName("image_height");
+		param3.setType("int");
+		param3.setDefaultValue("480");
+		param3.setReadOnly(true);
+		rosParam.getParameters().add(param3);
+
+		ParameterParam param4 = new ParameterParam();
+		param4.setName("frame_id");
+		param4.setType("string");
+		param4.setDefaultValue("camera");
+		param4.setReadOnly(true);
+		rosParam.getParameters().add(param4);
+		
+		rosParam.convertInfo();
+		
+		List<GeneratedResult> result = generator.generateTemplateCodeROS(genParam);
+
+		String resourceDir = rootPath + "/resource/eval9_camera_publisher_py_pkg_project/";
+
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
+		//eval8_pose_controller_py_pkg
+		checkCode(result, resourceDir, "eval9_camera_publisher_py_pkg/package.xml");
+		checkCode(result, resourceDir, "eval9_camera_publisher_py_pkg/setup.cfg");
+		checkCode(result, resourceDir, "eval9_camera_publisher_py_pkg/setup.py");
+		checkCode(result, resourceDir, "eval9_camera_publisher_py_pkg/config/params.yaml");
+		checkCode(result, resourceDir, "eval9_camera_publisher_py_pkg/launch/eval9_camera_publisher_node.launch.py");
+		checkCode(result, resourceDir, "eval9_camera_publisher_py_pkg/eval9_camera_publisher_py_pkg/__init__.py");
+		checkCode(result, resourceDir, "eval9_camera_publisher_py_pkg/eval9_camera_publisher_py_pkg/eval9_camera_publisher_node.py");
+		checkCode(result, resourceDir, "eval9_camera_publisher_py_pkg/resource/eval9_camera_publisher_py_pkg");
+		//eval8_pose_controller_py_pkg_interfaces
+		checkCode(result, resourceDir, "eval9_camera_publisher_py_pkg_interfaces/package.xml");
+		checkCode(result, resourceDir, "eval9_camera_publisher_py_pkg_interfaces/CMakeLists.txt");
+	}
+	
+	public void test09ImageMonitor() throws Exception {
+		rosParam.setPackageName("eval9_image_monitor_py_pkg");
+		rosParam.setNodeName("eval9_image_monitor_node");
+		rosParam.setClassName("Eval9ImageMonitorNode");
+		rosParam.setDescription("Detect faces in camera images and publish face presence.");
+		rosParam.setVersion("0.0.1");
+		rosParam.setCategory("Tool");
+		rosParam.setMaintainer("rsdlab");
+		rosParam.setContactAddress("todo@example.com");
+		rosParam.setLicense("Apache-2.0");
+		
+		PackageParam pack = new PackageParam();
+		pack.setName("cv_bridge");
+		rosParam.getTargetEnv().getLibraries().add(pack);
+		
+		TopicParam topic1 = new TopicParam("Subscribe");
+		topic1.setName("camera/image_raw");
+		topic1.setMessageType("sensor_msgs/msg/Image");
+		topic1.setVarCallbackName("image_raw_callback");
+		topic1.setReliabilityType("Reliable");
+		topic1.setHistoryType("KeepLast");
+		topic1.setDepth(10);
+		topic1.setDocDescription("Camera RGB image");
+		topic1.setDocOccurrence("10 Hz");
+		rosParam.getTopicSubscribes().add(topic1);
+
+		TopicParam topic2 = new TopicParam("Subscribe");
+		topic2.setName("face_detected");
+		topic2.setMessageType("std_msgs/msg/Bool");
+		topic2.setVarCallbackName("face_detected_publisher");
+		topic2.setReliabilityType("Reliable");
+		topic2.setHistoryType("KeepLast");
+		topic2.setDepth(10);
+		topic2.setDocDescription("Whether a face is detected in the received image.");
+		topic2.setDocOccurrence("10 Hz");
+		rosParam.getTopicPublishes().add(topic2);
+
+		rosParam.convertInfo();
+
+		List<GeneratedResult> result = generator.generateTemplateCodeROS(genParam);
+
+		String resourceDir = rootPath + "/resource/eval9_image_monitor_py_pkg_project/";
+
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
+		//eval8_pose_controller_py_pkg
+		checkCode(result, resourceDir, "eval9_image_monitor_py_pkg/package.xml");
+		checkCode(result, resourceDir, "eval9_image_monitor_py_pkg/setup.cfg");
+		checkCode(result, resourceDir, "eval9_image_monitor_py_pkg/setup.py");
+		checkCode(result, resourceDir, "eval9_image_monitor_py_pkg/config/params.yaml");
+		checkCode(result, resourceDir, "eval9_image_monitor_py_pkg/launch/eval9_image_monitor_node.launch.py");
+		checkCode(result, resourceDir, "eval9_image_monitor_py_pkg/eval9_image_monitor_py_pkg/__init__.py");
+		checkCode(result, resourceDir, "eval9_image_monitor_py_pkg/eval9_image_monitor_py_pkg/eval9_image_monitor_node.py");
+		checkCode(result, resourceDir, "eval9_image_monitor_py_pkg/resource/eval9_image_monitor_py_pkg");
+		//eval8_pose_controller_py_pkg_interfaces
+		checkCode(result, resourceDir, "eval9_image_monitor_py_pkg_interfaces/package.xml");
+		checkCode(result, resourceDir, "eval9_image_monitor_py_pkg_interfaces/CMakeLists.txt");
+	}
 }

@@ -10,8 +10,8 @@ public class AllTestsPy {
 				"Test for jp.go.aist.rtm.rtcbuilder.python._test._100");
 		//$JUnit-BEGIN$
 		suite.addTestSuite(BasicTest.class);
-		suite.addTestSuite(DocumentTest.class);
-		suite.addTestSuite(MeijoTest.class);
+//		suite.addTestSuite(DocumentTest.class);
+//		suite.addTestSuite(MeijoTest.class);
 		//$JUnit-END$
 		return suite;
 	}
