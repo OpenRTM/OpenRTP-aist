@@ -101,7 +101,7 @@ CallbackReturn ${rosParam.className}::on_configure(const rclcpp_lifecycle::State
 #end
 #if( ${rosParam.topicSubscribes.size()}>0 )
 #foreach($topic in ${rosParam.topicSubscribes})
-  ${topic.name}_sub_ = this->create_subscription<${tmpltHelper.slash2Cc(${topic.messageType})}>("${topic.name}", rclcpp::QoS(${topic.depth}).${tmpltHelper.convReliabilityType(${topic.reliabilityType})}(), std::bind(&${rosParam.className}::${topic.varCallbackName}, this, std::placeholders::_1));
+  ${tmpltHelper.getBasename(${topic.name})}_sub_ = this->create_subscription<${tmpltHelper.slash2Cc(${topic.messageType})}>("${topic.name}", rclcpp::QoS(${topic.depth}).${tmpltHelper.convReliabilityType(${topic.reliabilityType})}(), std::bind(&${rosParam.className}::${topic.varCallbackName}, this, std::placeholders::_1));
 #end
 #end
 #if( ${rosParam.serviceClients.size()}>0 )
@@ -201,7 +201,7 @@ CallbackReturn ${rosParam.className}::on_cleanup(const rclcpp_lifecycle::State &
 #end
 #if( ${rosParam.topicSubscribes.size()}>0 )
 #foreach($topic in ${rosParam.topicSubscribes})
-#if(${rosParam.IsNotImplemented(3)})// #end  ${topic.name}_sub_.reset();
+#if(${rosParam.IsNotImplemented(3)})// #end  ${tmpltHelper.getBasename(${topic.name})}_sub_.reset();
 #end
 #end
 #if( ${rosParam.serviceClients.size()}>0 )

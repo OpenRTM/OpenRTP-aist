@@ -227,7 +227,7 @@ This package does not define user parameters.
 | Name | Type | Default | Min | Max | Step | ReadOnly | Summary |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 #foreach($param in ${rosParam.parameters})
-| ${param.name} | ${param.type} | ${param.defaultValue} | ${tmpltHelper.convZero(${param.min})} | ${tmpltHelper.convZero(${param.max})} | ${tmpltHelper.convZero(${param.step})} | ${param.readOnly} | ${param.docDescription} |
+| ${param.name} | ${param.type} | ${param.defaultValue} | ${tmpltHelper.convParamValue(${param.min}, ${param.type})} | ${tmpltHelper.convParamValue(${param.max}, ${param.type})} | ${tmpltHelper.convParamValue(${param.step}, ${param.type})} | ${param.readOnly} | ${tmpltHelper.convDoc(${param.docDescription})} |
 #end
 
 Parameter values are generated in `config/params.yaml`.

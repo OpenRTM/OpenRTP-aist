@@ -7,12 +7,14 @@ ${rosParam.nodeName}:
 #foreach($param in ${rosParam.parameters})
     ${sharp} Parameter: ${param.name}
     ${sharp} Type: ${param.type}
+#if($param.docDescription && "$!param.docDescription.trim()" != "")
     ${sharp} Description: ${param.docDescription}
-#if(${param.min})    ${sharp} Min: ${param.min}
 #end
-#if(${param.max})    ${sharp} Max: ${param.max}
+#if(${param.min})    ${sharp} Min: ${tmpltHelper.convParamValue(${param.min}, ${param.type})}
 #end
-#if(${param.step})    ${sharp} Step: ${param.step}
+#if(${param.max})    ${sharp} Max: ${tmpltHelper.convParamValue(${param.max}, ${param.type})}
+#end
+#if(${param.step})    ${sharp} Step: ${tmpltHelper.convParamValue(${param.step}, ${param.type})}
 #end
     ${param.name}: ${tmpltHelper.quoteDefault(${param})}
 #end

@@ -55,10 +55,10 @@ class ${rosParam.className}(LifecycleNode):
         super().__init__(node_name, **kwargs)
         self.get_logger().info("[Constructor] Node created.")
 #foreach($topic in ${rosParam.topicPublishes})
-        self.${topic.name}_publisher = None
+        self.${helperPy.getBasename(${topic.name})}_publisher = None
 #end
 #foreach($topic in ${rosParam.topicSubscribes})
-        self.${topic.name}_sub = None
+        self.${helperPy.getBasename(${topic.name})}_sub = None
 #end
 #foreach($service in ${rosParam.serviceClients})
         self.${service.varCallbackName} = None
@@ -144,7 +144,7 @@ class ${rosParam.className}(LifecycleNode):
         ${sharp} Publish Topic: ${topic.name}
         ${sharp} Type: ${helperPy.convTopicType(${topic.messageType}, ${rosParam})}
         ${sharp} Description: ${topic.docDescription}
-        self.${topic.name}_publisher = self.create_lifecycle_publisher(${helperPy.getTypeName(${topic.messageType})}, '${topic.name}', QoSProfile(depth=${topic.depth}, reliability=QoSReliabilityPolicy.${helperPy.getReliableType(${topic.reliabilityType})}, history=QoSHistoryPolicy.${helperPy.getHistoryType(${topic.historyType})}))
+        self.${helperPy.getBasename(${topic.name})}_publisher = self.create_lifecycle_publisher(${helperPy.getTypeName(${topic.messageType})}, '${topic.name}', QoSProfile(depth=${topic.depth}, reliability=QoSReliabilityPolicy.${helperPy.getReliableType(${topic.reliabilityType})}, history=QoSHistoryPolicy.${helperPy.getHistoryType(${topic.historyType})}))
 #end
 #foreach($topic in ${rosParam.topicSubscribes})
 #if( ${topic.isDocExist()} )
@@ -156,7 +156,7 @@ class ${rosParam.className}(LifecycleNode):
          - Operation Cycle: ${topic.docOccurrence}
         """
 #end
-        self.${topic.name}_sub = self.create_subscription(${helperPy.getTypeName(${topic.messageType})}, '${topic.name}', self.${topic.name}_callback, QoSProfile(depth=${topic.depth}, reliability=QoSReliabilityPolicy.${helperPy.getReliableType(${topic.reliabilityType})}, history=QoSHistoryPolicy.${helperPy.getHistoryType(${topic.historyType})}))
+        self.${helperPy.getBasename(${topic.name})}_sub = self.create_subscription(${helperPy.getTypeName(${topic.messageType})}, '${topic.name}', self.${helperPy.getBasename(${topic.name})}_callback, QoSProfile(depth=${topic.depth}, reliability=QoSReliabilityPolicy.${helperPy.getReliableType(${topic.reliabilityType})}, history=QoSHistoryPolicy.${helperPy.getHistoryType(${topic.historyType})}))
 #end
 #foreach($service in ${rosParam.serviceClients})
 #if( ${service.isDocExist()} )
@@ -266,14 +266,14 @@ class ${rosParam.className}(LifecycleNode):
     #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self._${timer.name} = None
 #end
 #foreach($topic in ${rosParam.topicPublishes})
-    #if(${rosParam.IsNotImplemented(3)})${sharp} #end    if self.${topic.name}_publisher is not None:
-    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.destroy_publisher(self.${topic.name}_publisher)
-    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.${topic.name}_publisher = None
+    #if(${rosParam.IsNotImplemented(3)})${sharp} #end    if self.${helperPy.getBasename(${topic.name})}_publisher is not None:
+    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.destroy_publisher(self.${helperPy.getBasename(${topic.name})}_publisher)
+    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.${helperPy.getBasename(${topic.name})}_publisher = None
 #end
 #foreach($topic in ${rosParam.topicSubscribes})
-    #if(${rosParam.IsNotImplemented(3)})${sharp} #end    if self.${topic.name}_sub is not None:
-    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.destroy_subscription(self.${topic.name}_sub)
-    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.${topic.name}_sub = None
+    #if(${rosParam.IsNotImplemented(3)})${sharp} #end    if self.${helperPy.getBasename(${topic.name})}_sub is not None:
+    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.destroy_subscription(self.${helperPy.getBasename(${topic.name})}_sub)
+    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.${helperPy.getBasename(${topic.name})}_sub = None
 #end
 #foreach($service in ${rosParam.serviceClients})
     #if(${rosParam.IsNotImplemented(3)})${sharp} #end    if self.${service.varCallbackName} is not None:
@@ -333,7 +333,7 @@ class ${rosParam.className}(LifecycleNode):
     ${sharp} ============================================================
 
 #foreach($topic in ${rosParam.topicSubscribes})
-    def ${topic.name}_callback(self, msg):
+    def ${helperPy.getBasename(${topic.name})}_callback(self, msg):
         ${sharp} Subscribe Topic: ${topic.name}
         ${sharp} Type: ${topic.messageType}
         ${sharp} Description: ${topic.docDescription}

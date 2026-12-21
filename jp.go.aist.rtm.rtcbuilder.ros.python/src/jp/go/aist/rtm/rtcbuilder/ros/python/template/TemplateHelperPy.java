@@ -205,4 +205,31 @@ public class TemplateHelperPy {
 		}
 		return fullName;
 	}
+
+	public static String convDoc(String source) {
+	    if (source == null || source.trim().length() == 0) {
+	        return "-";
+	    }
+	    return source;
+	}
+
+	public static String getBasename(String fullName) {
+		if(fullName.contains("/") == false) {
+			return fullName;
+		}
+		
+		String[] split = fullName.split("/");
+		return split[split.length-1];
+	}
+
+	public static String convParamValue(Double source, String type) {
+	    if (source == null) {
+	        return "-";
+	    }
+	    if(type == "int") {
+	    	return Integer.valueOf(source.intValue()).toString();
+	    }
+	    return source.toString();
+	}
+
 }

@@ -31,15 +31,25 @@ This node uses custom interfaces from the companion `${rosParam.packageName}_int
 
 ${sharp}${sharp} Generated Files
 
-- `package.xml`
-- `LICENSE`
+Project root:
 - `README.md`
+- `LICENSE`
+
+Node package (`${rosParam.packageName}/`):
+- `package.xml`
 - `launch/${rosParam.nodeName}.launch.py`
 - `config/params.yaml`
 - `CMakeLists.txt`
 - `include/${rosParam.packageName}/${rosParam.nodeName}.hpp`
 - `src/${rosParam.nodeName}.cpp`
 - `src/main.cpp`
+
+Interface package (`${rosParam.packageName}_interfaces/`):
+- `package.xml`
+- `CMakeLists.txt`
+- `msg/`
+- `srv/`
+- `action/`
 
 ${sharp}${sharp} Build
 
@@ -218,7 +228,7 @@ This package does not define user parameters.
 | Name | Type | Default | Min | Max | Step | ReadOnly | Summary |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 #foreach($param in ${rosParam.parameters})
-| ${param.name} | ${param.type} | ${param.defaultValue} | ${tmpltHelper.convZero(${param.min})} | ${tmpltHelper.convZero(${param.max})} | ${tmpltHelper.convZero(${param.step})} | ${param.readOnly} | ${param.docDescription} |
+| ${param.name} | ${param.type} | ${param.defaultValue} | ${tmpltHelper.convParamValue(${param.min}, ${param.type})} | ${tmpltHelper.convParamValue(${param.max}, ${param.type})} | ${tmpltHelper.convParamValue(${param.step}, ${param.type})} | ${param.readOnly} | ${tmpltHelper.convDoc(${param.docDescription})} |
 #end
 
 Parameter values are generated in `config/params.yaml`.
@@ -272,6 +282,21 @@ ros2 launch ${rosParam.packageName} ${rosParam.nodeName}.launch.py
 ros2 lifecycle set /${rosParam.nodeName} configure
 ros2 lifecycle set /${rosParam.nodeName} activate
 ```
+${sharp}${sharp} Interface Package
+
+The companion `${rosParam.packageName}_interfaces` package is reserved for custom `.msg`, `.srv`, and `.action` definitions.
+
+Place interface definition files under `msg/`, `srv/`, or `action/`.
+
+If this package is empty, treat it as a lightweight extension point for future custom interfaces.
+
+When adding custom interfaces later, enable the rosidl settings in
+`CMakeLists.txt` and `package.xml`, then add a dependency from the node
+package to the interface package.
+
+The shared license text for the node and interface packages is stored in the project-root `LICENSE`.
+The license declarations in both `package.xml` files remain authoritative package metadata.
+
 #if( ${rosParam.docReference.length()} > 0 )
 ${sharp}${sharp} References
 

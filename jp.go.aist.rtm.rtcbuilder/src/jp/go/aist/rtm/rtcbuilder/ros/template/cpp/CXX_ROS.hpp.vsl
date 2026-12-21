@@ -13,6 +13,19 @@
 ${sharp}ifndef ${rosParam.packageName.toUpperCase()}__${rosParam.nodeName.toUpperCase()}_HPP_
 ${sharp}define ${rosParam.packageName.toUpperCase()}__${rosParam.nodeName.toUpperCase()}_HPP_
 
+#if( ${rosParam.topicPublishes.size()}>0 )
+#foreach($topic in ${rosParam.topicPublishes})
+${sharp}include "${tmpltHelper.convTopicType4Headder(${topic.messageType}, ${rosParam})}.hpp"
+#end
+#end
+#if( ${rosParam.serviceClients.size()}>0 || ${rosParam.serviceServers.size()}>0 )
+#foreach($service in ${rosParam.serviceClients})
+${sharp}include "${tmpltHelper.convServiceType4Headder(${service.type}, ${rosParam})}.hpp"
+#end
+#foreach($service in ${rosParam.serviceServers})
+${sharp}include "${tmpltHelper.convServiceType4Headder(${service.type}, ${rosParam})}.hpp"
+#end
+#end
 #if( ${rosParam.actionClients.size()}>0 || ${rosParam.actionServers.size()}>0 )
 #foreach($action in ${rosParam.actionClients})
 ${sharp}include "${tmpltHelper.convActionType4Headder(${action.type}, ${rosParam})}.hpp"
@@ -20,6 +33,12 @@ ${sharp}include "${tmpltHelper.convActionType4Headder(${action.type}, ${rosParam
 #foreach($action in ${rosParam.actionServers})
 ${sharp}include "${tmpltHelper.convActionType4Headder(${action.type}, ${rosParam})}.hpp"
 #end
+#end
+#if( ${rosParam.parameters.size()}>0 )
+${sharp}include "rcl_interfaces/msg/floating_point_range.hpp"
+${sharp}include "rcl_interfaces/msg/integer_range.hpp"
+${sharp}include "rcl_interfaces/msg/parameter_descriptor.hpp"
+${sharp}include "rcl_interfaces/msg/set_parameters_result.hpp"
 #end
 ${sharp}include "rclcpp/rclcpp.hpp"
 #if( ${rosParam.actionClients.size()}>0 || ${rosParam.actionServers.size()}>0 )
@@ -29,28 +48,9 @@ ${sharp}include "rclcpp_lifecycle/lifecycle_node.hpp"
 #if( ${rosParam.topicPublishes.size()}>0 )
 ${sharp}include "rclcpp_lifecycle/lifecycle_publisher.hpp"
 #end
-#if( ${rosParam.topicPublishes.size()}>0 )
-#foreach($topic in ${rosParam.topicPublishes})
-${sharp}include "${tmpltHelper.convTopicType4Headder(${topic.messageType}, ${rosParam})}.hpp"
-#end
-#end
 #if( ${tmpltHelper.getTopicTypesSubscribe(${rosParam}).size()}>0 )
 #foreach($topic in ${tmpltHelper.getTopicTypesSubscribe(${rosParam})})
 ${sharp}include "${tmpltHelper.convTopicType4Headder(${topic}, ${rosParam})}.hpp"
-#end
-#end
-#if( ${rosParam.parameters.size()}>0 )
-${sharp}include "rcl_interfaces/msg/floating_point_range.hpp"
-${sharp}include "rcl_interfaces/msg/integer_range.hpp"
-${sharp}include "rcl_interfaces/msg/parameter_descriptor.hpp"
-${sharp}include "rcl_interfaces/msg/set_parameters_result.hpp"
-#end
-#if( ${rosParam.serviceClients.size()}>0 || ${rosParam.serviceServers.size()}>0 )
-#foreach($service in ${rosParam.serviceClients})
-${sharp}include "${tmpltHelper.convServiceType4Headder(${service.type}, ${rosParam})}.hpp"
-#end
-#foreach($service in ${rosParam.serviceServers})
-${sharp}include "${tmpltHelper.convServiceType4Headder(${service.type}, ${rosParam})}.hpp"
 #end
 #end
 ${sharp}include <future>
@@ -209,7 +209,7 @@ private:
    * - Occurrence: ${topic.docOccurrence}
    */
 #end
-  rclcpp::Subscription<${tmpltHelper.slash2Cc(${topic.messageType})}>::SharedPtr ${topic.name}_sub_;
+  rclcpp::Subscription<${tmpltHelper.slash2Cc(${topic.messageType})}>::SharedPtr ${tmpltHelper.getBasename(${topic.name})}_sub_;
   void ${topic.varCallbackName}(const ${tmpltHelper.slash2Cc(${topic.messageType})}::SharedPtr msg);
 #end
 

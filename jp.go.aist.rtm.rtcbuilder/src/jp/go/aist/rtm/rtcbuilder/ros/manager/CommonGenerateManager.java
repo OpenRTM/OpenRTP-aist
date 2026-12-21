@@ -73,9 +73,7 @@ public class CommonGenerateManager extends GenerateManager {
 		result.add(generateLaunch(contextMap));
 
 		//pkg_interfaces
-		result.add(generateInterfaceREADME(contextMap));
 		result.add(generateInterfacePackageXML(contextMap));
-		result.add(generateInterfaceLICENSE(contextMap));
 
 		result.removeIf(Objects::isNull);
 		
@@ -91,14 +89,14 @@ public class CommonGenerateManager extends GenerateManager {
 
 	public GeneratedResult generateREADME(Map<String, Object> contextMap) {
 		ROSParam rosParam = (ROSParam) contextMap.get("rosParam");
-		String outfile = rosParam.getPackageName() + "/README.md";
+		String outfile = "README.md";
 		String infile = "common/README.vsl";
 		return generate(infile, outfile, contextMap);
 	}
 
 	public GeneratedResult generateLICENSE(Map<String, Object> contextMap) {
 		ROSParam rosParam = (ROSParam) contextMap.get("rosParam");
-		String outfile = rosParam.getPackageName() + "/LICENSE";
+		String outfile = "LICENSE";
 		String infile = "";
 		switch (rosParam.getLicense()) {
 		case IRtcBuilderConstantsROS.LICENSE_APACHE:
@@ -144,39 +142,6 @@ public class CommonGenerateManager extends GenerateManager {
 		ROSParam rosParam = (ROSParam) contextMap.get("rosParam");
 		String outfile = rosParam.getPackageName() + "_interfaces/package.xml";
 		String infile = "common/interface_package.xml.vsl";
-		return generate(infile, outfile, contextMap);
-	}
-
-	public GeneratedResult generateInterfaceREADME(Map<String, Object> contextMap) {
-		ROSParam rosParam = (ROSParam) contextMap.get("rosParam");
-		String outfile = rosParam.getPackageName() + "_interfaces/README.md";
-		String infile = "common/interface_README.vsl";
-		return generate(infile, outfile, contextMap);
-	}
-
-	public GeneratedResult generateInterfaceLICENSE(Map<String, Object> contextMap) {
-		ROSParam rosParam = (ROSParam) contextMap.get("rosParam");
-		String outfile = rosParam.getPackageName() + "_interfaces/LICENSE";
-		String infile = "";
-		switch (rosParam.getLicense()) {
-		case IRtcBuilderConstantsROS.LICENSE_APACHE:
-			infile = "common/LICENSE.apache.vsl";
-			break;
-		case IRtcBuilderConstantsROS.LICENSE_MIT:
-			infile = "common/LICENSE.MIT.vsl";
-			break;
-		case IRtcBuilderConstantsROS.LICENSE_BSD:
-			infile = "common/LICENSE.BSD3.vsl";
-			break;
-		case IRtcBuilderConstantsROS.LICENSE_GPL:
-			infile = "common/LICENSE.GPL3.vsl";
-			break;
-		case IRtcBuilderConstantsROS.LICENSE_LGPL:
-			infile = "common/LICENSE.LGPL3.vsl";
-			break;
-		default:
-			return null;
-		}
 		return generate(infile, outfile, contextMap);
 	}
 

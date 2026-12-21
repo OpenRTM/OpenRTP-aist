@@ -80,7 +80,12 @@ install(DIRECTORY include/ DESTINATION include)
 install(DIRECTORY launch/ DESTINATION share/${dol}{PROJECT_NAME}/launch)
 install(DIRECTORY config/ DESTINATION share/${dol}{PROJECT_NAME}/config)
 
-install(FILES LICENSE README.md DESTINATION share/${dol}{PROJECT_NAME})
+install(
+  FILES
+    "${dol}{CMAKE_CURRENT_SOURCE_DIR}/../LICENSE"
+    "${dol}{CMAKE_CURRENT_SOURCE_DIR}/../README.md"
+  DESTINATION share/${PROJECT_NAME}
+)
 
 ${sharp} Optional local Debian package generation with CPack.
 ${sharp} This block is commented out so normal colcon builds are not affected.

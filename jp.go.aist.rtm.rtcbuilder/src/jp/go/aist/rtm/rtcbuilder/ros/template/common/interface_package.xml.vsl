@@ -3,7 +3,7 @@
 <package format="3">
   <name>${rosParam.packageName}_interfaces</name>
   <version>${rosParam.version}</version>
-  <description>Custom interfaces extension package for ${rosParam.packageName}</description>
+  <description>Custom interface extension package for ${rosParam.packageName}</description>
   <maintainer email="${rosParam.contactAddress}">${rosParam.maintainer}</maintainer>
   <license>${rosParam.license}</license>
 
