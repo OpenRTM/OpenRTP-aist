@@ -1362,4 +1362,128 @@ public class BasicTest extends TestBase {
 		checkCode(result, resourceDir, "eval9_image_monitor_cpp_pkg_interfaces/package.xml");
 		checkCode(result, resourceDir, "eval9_image_monitor_cpp_pkg_interfaces/CMakeLists.txt");
 	}
+	
+	public void testReg04Client() throws Exception {
+		rosParam.setPackageName("reg4_client_cpp_pkg");
+		rosParam.setNodeName("reg4_client_cpp_node");
+		rosParam.setClassName("Reg4ClientCppNode");
+		rosParam.setDescription("Regression test for hierarchical interface names.");
+		rosParam.setVersion("0.0.1");
+		rosParam.setCategory("Controller");
+		rosParam.setMaintainer("rsdlab");
+		rosParam.setContactAddress("todo@example.com");
+		rosParam.setLicense("Apache-2.0");
+		
+		rosParam.getExtSrvFiles().add("Trigger.srv");
+		rosParam.getExtActionFiles().add("Fibonacci.action");
+
+		
+		TopicParam topic1 = new TopicParam("Subscribe");
+		topic1.setName("robot/status");
+		topic1.setMessageType("std_msgs/msg/String");
+		topic1.setVarCallbackName("subscribe_callback");
+		topic1.setReliabilityType("Reliable");
+		topic1.setHistoryType("KeepLast");
+		topic1.setDepth(10);
+		rosParam.getTopicSubscribes().add(topic1);
+
+		ServiceParam service = new ServiceParam();
+		service.setName("robot/reset");
+		service.setType("std_srvs/srv/Trigger");
+		service.setVarCallbackName("robot/reset_client");
+		rosParam.getServiceClients().add(service);
+		
+		ActionParam action = new ActionParam();
+		action.setName("robot/fibonacci");
+		action.setType("example_interfaces/action/Fibonacci");
+		action.setCallbackName("robot/fibonacci_action");
+		rosParam.getActionClients().add(action);
+		
+		rosParam.convertInfo();
+
+		Generator generator = new Generator();
+		generator.clearGenerateManager();
+		generator.addGenerateManager(new CommonGenerateManager());
+		generator.addGenerateManager(new CXXGenerateManager());
+
+		List<GeneratedResult> result = generator.generateTemplateCodeROS(genParam);
+
+		String resourceDir = rootPath + "/resource/ROS/reg4_client_cpp_pkg_project/";
+
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
+		//eval8_pose_controller_cpp_pkg
+		checkCode(result, resourceDir, "reg4_client_cpp_pkg/package.xml");
+		checkCode(result, resourceDir, "reg4_client_cpp_pkg/CMakeLists.txt");
+		checkCode(result, resourceDir, "reg4_client_cpp_pkg/config/params.yaml");
+		checkCode(result, resourceDir, "reg4_client_cpp_pkg/launch/reg4_client_cpp_node.launch.py");
+		checkCode(result, resourceDir, "reg4_client_cpp_pkg/include/reg4_client_cpp_pkg/reg4_client_cpp_node.hpp");
+		checkCode(result, resourceDir, "reg4_client_cpp_pkg/src/main.cpp");
+		checkCode(result, resourceDir, "reg4_client_cpp_pkg/src/reg4_client_cpp_node.cpp");
+		//eval8_pose_controller_cpp_pkg_interfaces
+		checkCode(result, resourceDir, "reg4_client_cpp_pkg_interfaces/package.xml");
+		checkCode(result, resourceDir, "reg4_client_cpp_pkg_interfaces/CMakeLists.txt");
+	}
+	
+	public void testReg04Server() throws Exception {
+		rosParam.setPackageName("reg4_server_cpp_pkg");
+		rosParam.setNodeName("reg4_server_cpp_node");
+		rosParam.setClassName("Reg4ServerCppNode");
+		rosParam.setDescription("Regression test for hierarchical interface names.");
+		rosParam.setVersion("0.0.1");
+		rosParam.setCategory("Controller");
+		rosParam.setMaintainer("rsdlab");
+		rosParam.setContactAddress("todo@example.com");
+		rosParam.setLicense("Apache-2.0");
+		
+		rosParam.getExtSrvFiles().add("Trigger.srv");
+		rosParam.getExtActionFiles().add("Fibonacci.action");
+
+		
+		TopicParam topic1 = new TopicParam("Subscribe");
+		topic1.setName("robot/status");
+		topic1.setMessageType("std_msgs/msg/String");
+		topic1.setVarCallbackName("robot/status_publisher");
+		topic1.setReliabilityType("Reliable");
+		topic1.setHistoryType("KeepLast");
+		topic1.setDepth(10);
+		rosParam.getTopicPublishes().add(topic1);
+
+		ServiceParam service = new ServiceParam();
+		service.setName("robot/reset");
+		service.setType("std_srvs/srv/Trigger");
+		service.setVarCallbackName("robot/reset");
+		rosParam.getServiceServers().add(service);
+		
+		ActionParam action = new ActionParam();
+		action.setName("robot/fibonacci");
+		action.setType("example_interfaces/action/Fibonacci");
+		action.setCallbackName("robot/fibonacci_action");
+		rosParam.getActionServers().add(action);
+		
+		rosParam.convertInfo();
+
+		Generator generator = new Generator();
+		generator.clearGenerateManager();
+		generator.addGenerateManager(new CommonGenerateManager());
+		generator.addGenerateManager(new CXXGenerateManager());
+
+		List<GeneratedResult> result = generator.generateTemplateCodeROS(genParam);
+
+		String resourceDir = rootPath + "/resource/ROS/reg4_server_cpp_pkg_project/";
+
+		checkCode(result, resourceDir, "README.md");
+		checkCode(result, resourceDir, "LICENSE");
+		//eval8_pose_controller_cpp_pkg
+		checkCode(result, resourceDir, "reg4_server_cpp_pkg/package.xml");
+		checkCode(result, resourceDir, "reg4_server_cpp_pkg/CMakeLists.txt");
+		checkCode(result, resourceDir, "reg4_server_cpp_pkg/config/params.yaml");
+		checkCode(result, resourceDir, "reg4_server_cpp_pkg/launch/reg4_server_cpp_node.launch.py");
+		checkCode(result, resourceDir, "reg4_server_cpp_pkg/include/reg4_server_cpp_pkg/reg4_server_cpp_node.hpp");
+		checkCode(result, resourceDir, "reg4_server_cpp_pkg/src/main.cpp");
+		checkCode(result, resourceDir, "reg4_server_cpp_pkg/src/reg4_server_cpp_node.cpp");
+		//eval8_pose_controller_cpp_pkg_interfaces
+		checkCode(result, resourceDir, "reg4_server_cpp_pkg_interfaces/package.xml");
+		checkCode(result, resourceDir, "reg4_server_cpp_pkg_interfaces/CMakeLists.txt");
+	}
 }

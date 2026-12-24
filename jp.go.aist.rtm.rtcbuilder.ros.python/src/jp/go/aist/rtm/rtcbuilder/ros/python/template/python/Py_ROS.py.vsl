@@ -26,7 +26,7 @@ from rclpy.callback_groups import ReentrantCallbackGroup
 #end
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.lifecycle import LifecycleNode, State, TransitionCallbackReturn
-#if( ${rosParam.topicPublishes.size()}>0 )
+#if( ${rosParam.topicPublishes.size()}>0 || ${rosParam.topicSubscribes.size()}>0 )
 from rclpy.qos import QoSHistoryPolicy, QoSProfile, QoSReliabilityPolicy
 #end
 #foreach($topic in ${helperPy.getTopicTypesSubscribe(${rosParam})})
@@ -61,16 +61,16 @@ class ${rosParam.className}(LifecycleNode):
         self.${helperPy.getBasename(${topic.name})}_sub = None
 #end
 #foreach($service in ${rosParam.serviceClients})
-        self.${service.varCallbackName} = None
+        self.${helperPy.getBasename(${service.varCallbackName})} = None
 #end
 #foreach($service in ${rosParam.serviceServers})
-        self.${service.name}_srv = None
+        self.${helperPy.getBasename(${service.name})}_srv = None
 #end
 #foreach($action in ${rosParam.actionClients})
-        self.${action.name}_client = None
+        self.${helperPy.getBasename(${action.name})}_client = None
 #end
 #foreach($action in ${rosParam.actionServers})
-        self.${action.name}_server = None
+        self.${helperPy.getBasename(${action.name})}_server = None
 #end
 #if( ${rosParam.timers.size()}>0 )
 #foreach($timer in ${rosParam.timers})
@@ -166,7 +166,7 @@ class ${rosParam.className}(LifecycleNode):
          - Return: ${service.docReturn}
         """
 #end
-        self.${service.varCallbackName} = self.create_client(${helperPy.getTypeName(${service.type})}, '${service.name}')
+        self.${helperPy.getBasename(${service.varCallbackName})} = self.create_client(${helperPy.getTypeName(${service.type})}, '${service.name}')
 #end
 #foreach($service in ${rosParam.serviceServers})
 #if( ${service.isDocExist()} )
@@ -176,7 +176,7 @@ class ${rosParam.className}(LifecycleNode):
          - Return: ${service.docReturn}
         """
 #end
-        self.${service.name}_srv = self.create_service(${helperPy.getTypeName(${service.type})}, '${service.name}', self.handle_${service.varCallbackName})
+        self.${helperPy.getBasename(${service.name})}_srv = self.create_service(${helperPy.getTypeName(${service.type})}, '${service.name}', self.handle_${helperPy.getBasename(${service.varCallbackName})})
 #end
 #foreach($action in ${rosParam.actionClients})
 #if( ${action.isDocExist()} )
@@ -187,10 +187,10 @@ class ${rosParam.className}(LifecycleNode):
          - Result: ${action.docResult}
         """
 #end
-        self.${action.name}_client = ActionClient(self, ${helperPy.capitalize(${action.name})}, '${action.name}')
+        self.${helperPy.getBasename(${action.name})}_client = ActionClient(self, ${helperPy.capitalize(${helperPy.getBasename(${action.name})})}, '${action.name}')
 #end
 #foreach($action in ${rosParam.actionServers})
-        self._action_cb_group_${action.name} = ReentrantCallbackGroup()
+        self._action_cb_group_${helperPy.getBasename(${action.name})} = ReentrantCallbackGroup()
 #if( ${action.isDocExist()} )
         """
         ${action.docDescription}
@@ -199,7 +199,7 @@ class ${rosParam.className}(LifecycleNode):
          - Result: ${action.docResult}
         """
 #end
-        self.${action.name}_server = ActionServer(self, ${helperPy.capitalize(${action.name})}, '${action.name}', execute_callback=self.execute_${action.name}, goal_callback=self.handle_goal_${action.name}, cancel_callback=self.handle_cancel_${action.name}, callback_group=self._action_cb_group_${action.name})
+        self.${helperPy.getBasename(${action.name})}_server = ActionServer(self, ${helperPy.capitalize(${helperPy.getBasename(${action.name})})}, '${action.name}', execute_callback=self.execute_${helperPy.getBasename(${action.name})}, goal_callback=self.handle_goal_${helperPy.getBasename(${action.name})}, cancel_callback=self.handle_cancel_${helperPy.getBasename(${action.name})}, callback_group=self._action_cb_group_${helperPy.getBasename(${action.name})})
 #end
 #foreach($timer in ${rosParam.timers})
         ${sharp} Timer: ${timer.name}
@@ -276,24 +276,24 @@ class ${rosParam.className}(LifecycleNode):
     #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.${helperPy.getBasename(${topic.name})}_sub = None
 #end
 #foreach($service in ${rosParam.serviceClients})
-    #if(${rosParam.IsNotImplemented(3)})${sharp} #end    if self.${service.varCallbackName} is not None:
-    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.destroy_client(self.${service.varCallbackName})
-    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.${service.varCallbackName} = None
+    #if(${rosParam.IsNotImplemented(3)})${sharp} #end    if self.${helperPy.getBasename(${service.varCallbackName})} is not None:
+    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.destroy_client(self.${helperPy.getBasename(${service.varCallbackName})})
+    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.${helperPy.getBasename(${service.varCallbackName})} = None
 #end
 #foreach($service in ${rosParam.serviceServers})
-    #if(${rosParam.IsNotImplemented(3)})${sharp} #end    if self.${service.name}_srv is not None:
-    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.destroy_service(self.${service.name}_srv)
-    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.${service.name}_srv = None
+    #if(${rosParam.IsNotImplemented(3)})${sharp} #end    if self.${helperPy.getBasename(${service.name})}_srv is not None:
+    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.destroy_service(self.${helperPy.getBasename(${service.name})}_srv)
+    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.${helperPy.getBasename(${service.name})}_srv = None
 #end
 #foreach($action in ${rosParam.actionClients})
-    #if(${rosParam.IsNotImplemented(3)})${sharp} #end    if self.${action.name}_client is not None:
-    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.${action.name}_client.destroy()
-    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.${action.name}_client = None
+    #if(${rosParam.IsNotImplemented(3)})${sharp} #end    if self.${helperPy.getBasename(${action.name})}_client is not None:
+    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.${helperPy.getBasename(${action.name})}_client.destroy()
+    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.${helperPy.getBasename(${action.name})}_client = None
 #end
 #foreach($action in ${rosParam.actionServers})
-    #if(${rosParam.IsNotImplemented(3)})${sharp} #end    if self.${action.name}_server is not None:
-    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.${action.name}_server.destroy()
-    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.${action.name}_server = None
+    #if(${rosParam.IsNotImplemented(3)})${sharp} #end    if self.${helperPy.getBasename(${action.name})}_server is not None:
+    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.${helperPy.getBasename(${action.name})}_server.destroy()
+    #if(${rosParam.IsNotImplemented(3)})${sharp} #end        self.${helperPy.getBasename(${action.name})}_server = None
 #end
     #if(${rosParam.IsNotImplemented(3)})${sharp} #end    return TransitionCallbackReturn.SUCCESS
 
@@ -349,7 +349,7 @@ class ${rosParam.className}(LifecycleNode):
     ${sharp} ============================================================
 
 #foreach($service in ${rosParam.serviceClients})
-    def call_${service.name}(self):
+    def call_${helperPy.getBasename(${service.name})}(self):
         ${sharp} Service Client: ${service.name}
         ${sharp} Type: ${helperPy.convServiceType(${service.type}, ${rosParam})}
         ${sharp} Description: ${service.docDescription}
@@ -360,11 +360,11 @@ class ${rosParam.className}(LifecycleNode):
         ${sharp} TODO: Fill the request fields according to the selected service type.
         ${sharp} Note: After filling the request, call_async() sends it to the service server.
 
-        return self.${service.varCallbackName}.call_async(request)
+        return self.${helperPy.getBasename(${service.varCallbackName})}.call_async(request)
 #end
 
 #foreach($service in ${rosParam.serviceServers})
-    def handle_${service.name}(self, request, response):
+    def handle_${helperPy.getBasename(${service.name})}(self, request, response):
         ${sharp} Service Server: ${service.name}
         ${sharp} Type: ${helperPy.convServiceType(${service.type}, ${rosParam})}
         ${sharp} Description: ${service.docDescription}
@@ -380,7 +380,7 @@ class ${rosParam.className}(LifecycleNode):
     ${sharp} ============================================================
 
 #foreach($action in ${rosParam.actionClients})
-    def send_${action.name}_goal(self):
+    def send_${helperPy.getBasename(${action.name})}_goal(self):
         ${sharp} Action Client: ${action.name}
         ${sharp} Type: ${helperPy.convActionType(${action.type}, ${rosParam})}
         ${sharp} Description: ${action.docDescription}
@@ -391,7 +391,7 @@ class ${rosParam.className}(LifecycleNode):
         self.get_logger().warning('Goal send skeleton is disabled. Implement goal send code before use.')
         return None
 
-    def ${action.name}_action_response(self, future):
+    def ${helperPy.getBasename(${action.name})}_action_response(self, future):
         ${sharp} Action Client: ${action.name}
         ${sharp} Type: ${helperPy.convActionType(${action.type}, ${rosParam})}
         ${sharp} Description: ${action.docDescription}
@@ -400,16 +400,16 @@ class ${rosParam.className}(LifecycleNode):
             self.get_logger().error('Goal rejected')
             return
         result_future = goal_handle.get_result_async()
-        result_future.add_done_callback(self.${action.name}_action_result)
+        result_future.add_done_callback(self.${helperPy.getBasename(${action.name})}_action_result)
 
-    def ${action.name}_action_feedback(self, feedback_msg):
+    def ${helperPy.getBasename(${action.name})}_action_feedback(self, feedback_msg):
         ${sharp} Action Client: ${action.name}
         ${sharp} Type: ${helperPy.convActionType(${action.type}, ${rosParam})}
         ${sharp} Description: ${action.docDescription}
         ${sharp} TODO: Use feedback data as needed.
         pass
 
-    def ${action.name}_action_result(self, future):
+    def ${helperPy.getBasename(${action.name})}_action_result(self, future):
         ${sharp} Action Client: ${action.name}
         ${sharp} Type: ${helperPy.convActionType(${action.type}, ${rosParam})}
         ${sharp} Description: ${action.docDescription}
@@ -417,26 +417,26 @@ class ${rosParam.className}(LifecycleNode):
         pass
 #end
 #foreach($action in ${rosParam.actionServers})
-    def handle_goal_${action.name}(self, goal_request):
+    def handle_goal_${helperPy.getBasename(${action.name})}(self, goal_request):
         ${sharp} Action Server: ${action.name}
         ${sharp} Type: ${helperPy.convActionType(${action.type}, ${rosParam})}
         ${sharp} Description: ${action.docDescription}
         ${sharp} TODO: Decide whether this goal should be accepted.
         return GoalResponse.ACCEPT
 
-    def handle_cancel_${action.name}(self, goal_handle):
+    def handle_cancel_${helperPy.getBasename(${action.name})}(self, goal_handle):
         ${sharp} Action Server: ${action.name}
         ${sharp} Type: ${helperPy.convActionType(${action.type}, ${rosParam})}
         ${sharp} Description: ${action.docDescription}
         ${sharp} TODO: Decide whether this cancel request should be accepted.
         return CancelResponse.ACCEPT
 
-    def execute_${action.name}(self, goal_handle):
+    def execute_${helperPy.getBasename(${action.name})}(self, goal_handle):
         ${sharp} Action Server: ${action.name}
         ${sharp} Type: ${helperPy.convActionType(${action.type}, ${rosParam})}
         ${sharp} Description: ${action.docDescription}
         goal = goal_handle.request
-        result = ${helperPy.capitalize(${action.name})}.Result()
+        result = ${helperPy.capitalize(${helperPy.getBasename(${action.name})})}.Result()
 
         ${sharp} TODO: Read the goal and implement the action execution logic.
         ${sharp} TODO: Set feedback and result fields as needed.

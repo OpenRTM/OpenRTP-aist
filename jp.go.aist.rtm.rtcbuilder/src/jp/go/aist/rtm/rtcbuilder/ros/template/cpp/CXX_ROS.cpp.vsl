@@ -96,7 +96,7 @@ CallbackReturn ${rosParam.className}::on_configure(const rclcpp_lifecycle::State
   // Publish Topic: ${topic.name}
   // Type: ${tmpltHelper.convTopicType(${topic.messageType}, ${rosParam})}
   // Description: ${topic.docDescription}
-  ${topic.varCallbackName}_ = this->create_publisher<${tmpltHelper.slash2Cc(${tmpltHelper.convTopicType(${topic.messageType}, ${rosParam})})}>("${topic.name}", rclcpp::QoS(${topic.depth}).${tmpltHelper.convReliabilityType(${topic.reliabilityType})}());
+  ${tmpltHelper.getBasename(${topic.varCallbackName})}_ = this->create_publisher<${tmpltHelper.slash2Cc(${tmpltHelper.convTopicType(${topic.messageType}, ${rosParam})})}>("${topic.name}", rclcpp::QoS(${topic.depth}).${tmpltHelper.convReliabilityType(${topic.reliabilityType})}());
 #end
 #end
 #if( ${rosParam.topicSubscribes.size()}>0 )
@@ -106,22 +106,22 @@ CallbackReturn ${rosParam.className}::on_configure(const rclcpp_lifecycle::State
 #end
 #if( ${rosParam.serviceClients.size()}>0 )
 #foreach($service in ${rosParam.serviceClients})
-  ${service.varCallbackName}_ = this->create_client<${tmpltHelper.slash2Cc(${tmpltHelper.convServiceType(${service.type}, ${rosParam})})}>("${service.name}");
+  ${tmpltHelper.getBasename(${service.varCallbackName})}_ = this->create_client<${tmpltHelper.slash2Cc(${tmpltHelper.convServiceType(${service.type}, ${rosParam})})}>("${service.name}");
 #end
 #end
 #if( ${rosParam.serviceServers.size()}>0 )
 #foreach($service in ${rosParam.serviceServers})
-  ${service.name}_srv_ = this->create_service<${tmpltHelper.slash2Cc(${tmpltHelper.convServiceType(${service.type}, ${rosParam})})}>("${service.name}", std::bind(&${rosParam.className}::handle_${service.name}, this, std::placeholders::_1, std::placeholders::_2));
+  ${tmpltHelper.getBasename(${service.name})}_srv_ = this->create_service<${tmpltHelper.slash2Cc(${tmpltHelper.convServiceType(${service.type}, ${rosParam})})}>("${service.name}", std::bind(&${rosParam.className}::handle_${tmpltHelper.getBasename(${service.name})}, this, std::placeholders::_1, std::placeholders::_2));
 #end
 #end
 #if( ${rosParam.actionClients.size()}>0 )
 #foreach($action in ${rosParam.actionClients})
-  ${action.name}_client_ = rclcpp_action::create_client<${tmpltHelper.capitalize(${action.name})}>(this, "${action.name}");
+  ${tmpltHelper.getBasename(${action.name})}_client_ = rclcpp_action::create_client<${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}>(this, "${action.name}");
 #end
 #end
 #if( ${rosParam.actionServers.size()}>0 )
 #foreach($action in ${rosParam.actionServers})
-  ${action.name}_server_ = rclcpp_action::create_server<${tmpltHelper.capitalize(${action.name})}>(this, "${action.name}", std::bind(&${rosParam.className}::handle_goal_${action.name}, this, std::placeholders::_1, std::placeholders::_2), std::bind(&${rosParam.className}::handle_cancel_${action.name}, this, std::placeholders::_1), std::bind(&${rosParam.className}::handle_accepted_${action.name}, this, std::placeholders::_1));
+  ${tmpltHelper.getBasename(${action.name})}_server_ = rclcpp_action::create_server<${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}>(this, "${action.name}", std::bind(&${rosParam.className}::handle_goal_${tmpltHelper.getBasename(${action.name})}, this, std::placeholders::_1, std::placeholders::_2), std::bind(&${rosParam.className}::handle_cancel_${tmpltHelper.getBasename(${action.name})}, this, std::placeholders::_1), std::bind(&${rosParam.className}::handle_accepted_${tmpltHelper.getBasename(${action.name})}, this, std::placeholders::_1));
 #end
 #end
 #if( ${rosParam.timers.size()}>0 )
@@ -148,7 +148,7 @@ CallbackReturn ${rosParam.className}::on_activate(const rclcpp_lifecycle::State 
   // TODO: Start processing required while the node is active.
 #if( ${rosParam.topicPublishes.size()}>0 )
 #foreach($topic in ${rosParam.topicPublishes})
-  if (${topic.varCallbackName}_) { ${topic.varCallbackName}_->on_activate(); }
+  if (${tmpltHelper.getBasename(${topic.varCallbackName})}_) { ${tmpltHelper.getBasename(${topic.varCallbackName})}_->on_activate(); }
 #end
 #end
 #if( ${rosParam.timers.size()}>0 )
@@ -170,7 +170,7 @@ CallbackReturn ${rosParam.className}::on_deactivate(const rclcpp_lifecycle::Stat
   // TODO: Stop processing before returning to the inactive state.
 #if( ${rosParam.topicPublishes.size()}>0 )
 #foreach($topic in ${rosParam.topicPublishes})
-  if (${topic.varCallbackName}_) { ${topic.varCallbackName}_->on_deactivate(); }
+  if (${tmpltHelper.getBasename(${topic.varCallbackName})}_) { ${tmpltHelper.getBasename(${topic.varCallbackName})}_->on_deactivate(); }
 #end
 #end
 #if( ${rosParam.timers.size()}>0 )
@@ -196,7 +196,7 @@ CallbackReturn ${rosParam.className}::on_cleanup(const rclcpp_lifecycle::State &
 #if(${rosParam.IsNotImplemented(3)})// #end  // TODO: Release resources when the node is cleaned up.
 #if( ${rosParam.topicPublishes.size()}>0 )
 #foreach($topic in ${rosParam.topicPublishes})
-#if(${rosParam.IsNotImplemented(3)})// #end  ${topic.varCallbackName}_.reset();
+#if(${rosParam.IsNotImplemented(3)})// #end  ${tmpltHelper.getBasename(${topic.varCallbackName})}_.reset();
 #end
 #end
 #if( ${rosParam.topicSubscribes.size()}>0 )
@@ -206,22 +206,22 @@ CallbackReturn ${rosParam.className}::on_cleanup(const rclcpp_lifecycle::State &
 #end
 #if( ${rosParam.serviceClients.size()}>0 )
 #foreach($service in ${rosParam.serviceClients})
-#if(${rosParam.IsNotImplemented(3)})// #end  ${service.varCallbackName}_.reset();
+#if(${rosParam.IsNotImplemented(3)})// #end  ${tmpltHelper.getBasename(${service.varCallbackName})}_.reset();
 #end
 #end
 #if( ${rosParam.serviceServers.size()}>0 )
 #foreach($service in ${rosParam.serviceServers})
-#if(${rosParam.IsNotImplemented(3)})// #end  ${service.name}_srv_.reset();
+#if(${rosParam.IsNotImplemented(3)})// #end  ${tmpltHelper.getBasename(${service.name})}_srv_.reset();
 #end
 #end
 #if( ${rosParam.actionClients.size()}>0 )
 #foreach($action in ${rosParam.actionClients})
-#if(${rosParam.IsNotImplemented(3)})// #end  ${action.name}_client_.reset();
+#if(${rosParam.IsNotImplemented(3)})// #end  ${tmpltHelper.getBasename(${action.name})}_client_.reset();
 #end
 #end
 #if( ${rosParam.actionServers.size()}>0 )
 #foreach($action in ${rosParam.actionServers})
-#if(${rosParam.IsNotImplemented(3)})// #end  ${action.name}_server_.reset();
+#if(${rosParam.IsNotImplemented(3)})// #end  ${tmpltHelper.getBasename(${action.name})}_server_.reset();
 #end
 #end
 #if( ${rosParam.timers.size()}>0 )
@@ -287,13 +287,13 @@ void ${rosParam.className}::${topic.varCallbackName}(const ${tmpltHelper.slash2C
 // ============================================================
 
 #foreach($service in ${rosParam.serviceClients})
-void ${rosParam.className}::call_${service.name}_service()
+void ${rosParam.className}::call_${tmpltHelper.getBasename(${service.name})}_service()
 {
   // Service Client: ${service.name}
   // Type: ${tmpltHelper.convServiceType(${service.type}, ${rosParam})}
   // Description: ${service.docDescription}
   // Service Client helper: create a request and send it asynchronously to the server.
-  if (!${service.varCallbackName}_) {
+  if (!${tmpltHelper.getBasename(${service.varCallbackName})}_) {
     RCLCPP_WARN(this->get_logger(), "Service client is not configured.");
     return;
   }
@@ -301,14 +301,14 @@ void ${rosParam.className}::call_${service.name}_service()
   // TODO: Call this helper at the appropriate time in your node logic.
   // TODO: Fill the request fields according to the selected service type.
   // Note: After filling the request, async_send_request() sends it to the service server.
-  auto future = ${service.varCallbackName}_->async_send_request(request);
+  auto future = ${tmpltHelper.getBasename(${service.varCallbackName})}_->async_send_request(request);
   (void)future;
 }
 
 #end
 
 #foreach($service in ${rosParam.serviceServers})
-void ${rosParam.className}::handle_${service.name}(const std::shared_ptr<${tmpltHelper.slash2Cc(${tmpltHelper.convServiceType(${service.type}, ${rosParam})})}::Request> request, std::shared_ptr<${tmpltHelper.slash2Cc(${tmpltHelper.convServiceType(${service.type}, ${rosParam})})}::Response> response)
+void ${rosParam.className}::handle_${tmpltHelper.getBasename(${service.name})}(const std::shared_ptr<${tmpltHelper.slash2Cc(${tmpltHelper.convServiceType(${service.type}, ${rosParam})})}::Request> request, std::shared_ptr<${tmpltHelper.slash2Cc(${tmpltHelper.convServiceType(${service.type}, ${rosParam})})}::Response> response)
 {
   // Service Server: ${service.name}
   // Type: ${tmpltHelper.convServiceType(${service.type}, ${rosParam})}
@@ -327,13 +327,13 @@ void ${rosParam.className}::handle_${service.name}(const std::shared_ptr<${tmplt
 // ============================================================
 
 #foreach($action in ${rosParam.actionClients})
-void ${rosParam.className}::send_${action.name}_goal()
+void ${rosParam.className}::send_${tmpltHelper.getBasename(${action.name})}_goal()
 {
   // Action Client: ${action.name}
   // Type: ${tmpltHelper.convActionType(${action.type}, ${rosParam})}
   // Description: ${action.docDescription}
   // Action Client helper: create a goal and send it to the action server.
-  if (!${action.name}_client_) {
+  if (!${tmpltHelper.getBasename(${action.name})}_client_) {
     RCLCPP_WARN(this->get_logger(), "Action client is not configured.");
     return;
   }
@@ -344,7 +344,7 @@ void ${rosParam.className}::send_${action.name}_goal()
   return;
 }
 
-void ${rosParam.className}::${action.name}_action_response(rclcpp_action::ClientGoalHandle<${tmpltHelper.capitalize(${action.name})}>::SharedPtr goal_handle)
+void ${rosParam.className}::${tmpltHelper.getBasename(${action.name})}_action_response(rclcpp_action::ClientGoalHandle<${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}>::SharedPtr goal_handle)
 {
   // Action Client: ${action.name}
   // Type: ${tmpltHelper.convActionType(${action.type}, ${rosParam})}
@@ -356,7 +356,7 @@ void ${rosParam.className}::${action.name}_action_response(rclcpp_action::Client
   RCLCPP_INFO(this->get_logger(), "Goal accepted");
 }
 
-void ${rosParam.className}::${action.name}_action_feedback(rclcpp_action::ClientGoalHandle<${tmpltHelper.capitalize(${action.name})}>::SharedPtr, const std::shared_ptr<const ${tmpltHelper.capitalize(${action.name})}::Feedback> feedback)
+void ${rosParam.className}::${tmpltHelper.getBasename(${action.name})}_action_feedback(rclcpp_action::ClientGoalHandle<${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}>::SharedPtr, const std::shared_ptr<const ${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}::Feedback> feedback)
 {
   // Action Client: ${action.name}
   // Type: ${tmpltHelper.convActionType(${action.type}, ${rosParam})}
@@ -365,7 +365,7 @@ void ${rosParam.className}::${action.name}_action_feedback(rclcpp_action::Client
   (void)feedback;
 }
 
-void ${rosParam.className}::${action.name}_action_result(const rclcpp_action::ClientGoalHandle<${tmpltHelper.capitalize(${action.name})}>::WrappedResult & result)
+void ${rosParam.className}::${tmpltHelper.getBasename(${action.name})}_action_result(const rclcpp_action::ClientGoalHandle<${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}>::WrappedResult & result)
 {
   // Action Client: ${action.name}
   // Type: ${tmpltHelper.convActionType(${action.type}, ${rosParam})}
@@ -376,7 +376,7 @@ void ${rosParam.className}::${action.name}_action_result(const rclcpp_action::Cl
 
 #end
 #foreach($action in ${rosParam.actionServers})
-rclcpp_action::GoalResponse ${rosParam.className}::handle_goal_${action.name}(const rclcpp_action::GoalUUID & uuid, std::shared_ptr<const ${tmpltHelper.capitalize(${action.name})}::Goal> goal)
+rclcpp_action::GoalResponse ${rosParam.className}::handle_goal_${tmpltHelper.getBasename(${action.name})}(const rclcpp_action::GoalUUID & uuid, std::shared_ptr<const ${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}::Goal> goal)
 {
   // Action Server: ${action.name}
   // Type: ${tmpltHelper.convActionType(${action.type}, ${rosParam})}
@@ -386,7 +386,7 @@ rclcpp_action::GoalResponse ${rosParam.className}::handle_goal_${action.name}(co
   return rclcpp_action::GoalResponse::ACCEPT_AND_EXECUTE;
 }
 
-rclcpp_action::CancelResponse ${rosParam.className}::handle_cancel_${action.name}(const std::shared_ptr<GoalHandle${tmpltHelper.capitalize(${action.name})}> goal_handle)
+rclcpp_action::CancelResponse ${rosParam.className}::handle_cancel_${tmpltHelper.getBasename(${action.name})}(const std::shared_ptr<GoalHandle${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}> goal_handle)
 {
   // Action Server: ${action.name}
   // Type: ${tmpltHelper.convActionType(${action.type}, ${rosParam})}
@@ -395,21 +395,21 @@ rclcpp_action::CancelResponse ${rosParam.className}::handle_cancel_${action.name
   return rclcpp_action::CancelResponse::ACCEPT;
 }
 
-void ${rosParam.className}::handle_accepted_${action.name}(const std::shared_ptr<GoalHandle${tmpltHelper.capitalize(${action.name})}> goal_handle)
+void ${rosParam.className}::handle_accepted_${tmpltHelper.getBasename(${action.name})}(const std::shared_ptr<GoalHandle${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}> goal_handle)
 {
   // Action Server: ${action.name}
   // Type: ${tmpltHelper.convActionType(${action.type}, ${rosParam})}
   // Description: ${action.docDescription}
-  std::thread{std::bind(&${rosParam.className}::execute_${action.name}, this, std::placeholders::_1), goal_handle}.detach();
+  std::thread{std::bind(&${rosParam.className}::execute_${tmpltHelper.getBasename(${action.name})}, this, std::placeholders::_1), goal_handle}.detach();
 }
 
-void ${rosParam.className}::execute_${action.name}(const std::shared_ptr<GoalHandle${tmpltHelper.capitalize(${action.name})}> goal_handle)
+void ${rosParam.className}::execute_${tmpltHelper.getBasename(${action.name})}(const std::shared_ptr<GoalHandle${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}> goal_handle)
 {
   // Action Server: ${action.name}
   // Type: ${tmpltHelper.convActionType(${action.type}, ${rosParam})}
   // Description: ${action.docDescription}
   const auto goal = goal_handle->get_goal();
-  auto result = std::make_shared<${tmpltHelper.capitalize(${action.name})}::Result>();
+  auto result = std::make_shared<${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}::Result>();
 
   // TODO: Read the goal and implement the action execution logic.
   // TODO: Set feedback and result fields as needed.

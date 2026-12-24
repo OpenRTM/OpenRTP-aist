@@ -135,10 +135,10 @@ None.
 | Direction | Name | Type | QoS | Callback / Variable | Summary |
 | --- | --- | --- | --- | --- | --- |
 #foreach($topic in ${rosParam.topicPublishes})
-| Publish | ${topic.name} | ${tmpltHelper.convTopicType(${topic.messageType}, ${rosParam})} | ${topic.reliabilityType}, ${topic.historyType}, depth=${topic.depth} | Publisher variable: ${topic.varCallbackName} | ${topic.docDescription} |
+| Publish | ${topic.name} | ${tmpltHelper.convTopicType(${topic.messageType}, ${rosParam})} | ${topic.reliabilityType}, ${topic.historyType}, depth=${topic.depth} | Publisher variable: ${tmpltHelper.getBasename(${topic.varCallbackName})} | ${topic.docDescription} |
 #end
 #foreach($topic in ${rosParam.topicSubscribes})
-| Subscribe | ${topic.name} | ${tmpltHelper.convTopicType(${topic.messageType}, ${rosParam})} | ${topic.reliabilityType}, ${topic.historyType}, depth=${topic.depth} | Callback: ${topic.varCallbackName} | ${topic.docDescription} |
+| Subscribe | ${topic.name} | ${tmpltHelper.convTopicType(${topic.messageType}, ${rosParam})} | ${topic.reliabilityType}, ${topic.historyType}, depth=${topic.depth} | Callback: ${tmpltHelper.getBasename(${topic.varCallbackName})} | ${topic.docDescription} |
 #end
 Useful commands:
 
@@ -163,10 +163,10 @@ None.
 | Role | Name | Type | Callback / Variable | Summary |
 | --- | --- | --- | --- | --- |
 #foreach($service in ${rosParam.serviceClients})
-| Client | ${service.name} | ${tmpltHelper.convServiceType(${service.type}, ${rosParam})} | ${service.varCallbackName} | ${service.docDescription} |
+| Client | ${service.name} | ${tmpltHelper.convServiceType(${service.type}, ${rosParam})} | ${tmpltHelper.getBasename(${service.varCallbackName})} | ${service.docDescription} |
 #end
 #foreach($service in ${rosParam.serviceServers})
-| Server | ${service.name} | ${tmpltHelper.convServiceType(${service.type}, ${rosParam})} | ${service.varCallbackName} | ${service.docDescription} |
+| Server | ${service.name} | ${tmpltHelper.convServiceType(${service.type}, ${rosParam})} | ${tmpltHelper.getBasename(${service.varCallbackName})} | ${service.docDescription} |
 #end
 Useful commands:
 
@@ -190,10 +190,10 @@ None.
 | Role | Name | Type | Callback Base | Summary |
 | --- | --- | --- | --- | --- |
 #foreach($action in ${rosParam.actionClients})
-| Client | ${action.name} | ${tmpltHelper.convActionType(${action.type}, ${rosParam})} | ${action.callbackName} | ${action.docDescription} |
+| Client | ${action.name} | ${tmpltHelper.convActionType(${action.type}, ${rosParam})} | ${tmpltHelper.getBasename(${action.callbackName})} | ${action.docDescription} |
 #end
 #foreach($action in ${rosParam.actionServers})
-| Server | ${action.name} | ${tmpltHelper.convActionType(${action.type}, ${rosParam})} | ${action.callbackName} | ${action.docDescription} |
+| Server | ${action.name} | ${tmpltHelper.convActionType(${action.type}, ${rosParam})} | ${tmpltHelper.getBasename(${action.callbackName})} | ${action.docDescription} |
 #end
 Useful commands:
 

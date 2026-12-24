@@ -79,11 +79,11 @@ class ${rosParam.className} : public rclcpp_lifecycle::LifecycleNode
 public:
 #if( ${rosParam.actionClients.size()}>0 || ${rosParam.actionServers.size()}>0 )
 #foreach($action in ${rosParam.actionClients})
-  using ${tmpltHelper.capitalize(${action.name})} = ${tmpltHelper.slash2Cc(${tmpltHelper.convActionType(${action.type}, ${rosParam})})};
+  using ${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})} = ${tmpltHelper.slash2Cc(${tmpltHelper.convActionType(${action.type}, ${rosParam})})};
 #end
 #foreach($action in ${rosParam.actionServers})
-  using ${tmpltHelper.capitalize(${action.name})} = ${tmpltHelper.slash2Cc(${tmpltHelper.convActionType(${action.type}, ${rosParam})})};
-  using GoalHandle${tmpltHelper.capitalize(${action.name})} = rclcpp_action::ServerGoalHandle<${tmpltHelper.capitalize(${action.name})}>;
+  using ${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})} = ${tmpltHelper.slash2Cc(${tmpltHelper.convActionType(${action.type}, ${rosParam})})};
+  using GoalHandle${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})} = rclcpp_action::ServerGoalHandle<${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}>;
 #end
 #end
 
@@ -197,7 +197,7 @@ private:
    * - Occurrence: ${topic.docOccurrence}
    */
 #end
-  rclcpp_lifecycle::LifecyclePublisher<${tmpltHelper.slash2Cc(${tmpltHelper.convTopicType(${topic.messageType}, ${rosParam})})}>::SharedPtr ${topic.varCallbackName}_;
+  rclcpp_lifecycle::LifecyclePublisher<${tmpltHelper.slash2Cc(${tmpltHelper.convTopicType(${topic.messageType}, ${rosParam})})}>::SharedPtr ${tmpltHelper.getBasename(${topic.varCallbackName})}_;
 #end
 #foreach($topic in ${rosParam.topicSubscribes})
 #if( ${topic.isDocExist()} )
@@ -227,8 +227,8 @@ private:
    * - Return: ${service.docReturn}
    */
 #end
-  rclcpp::Client<${tmpltHelper.slash2Cc(${tmpltHelper.convServiceType(${service.type}, ${rosParam})})}>::SharedPtr ${service.varCallbackName}_;
-  void call_${service.name}_service();
+  rclcpp::Client<${tmpltHelper.slash2Cc(${tmpltHelper.convServiceType(${service.type}, ${rosParam})})}>::SharedPtr ${tmpltHelper.getBasename(${service.varCallbackName})}_;
+  void call_${tmpltHelper.getBasename(${service.name})}_service();
 #end
 #foreach($service in ${rosParam.serviceServers})
 #if( ${service.isDocExist()} )
@@ -238,8 +238,8 @@ private:
    * - Return: ${service.docReturn}
    */
 #end
-  rclcpp::Service<${tmpltHelper.slash2Cc(${tmpltHelper.convServiceType(${service.type}, ${rosParam})})}>::SharedPtr ${service.name}_srv_;
-  void handle_${service.name}(const std::shared_ptr<${tmpltHelper.slash2Cc(${tmpltHelper.convServiceType(${service.type}, ${rosParam})})}::Request> request, std::shared_ptr<${tmpltHelper.slash2Cc(${tmpltHelper.convServiceType(${service.type}, ${rosParam})})}::Response> response);
+  rclcpp::Service<${tmpltHelper.slash2Cc(${tmpltHelper.convServiceType(${service.type}, ${rosParam})})}>::SharedPtr ${tmpltHelper.getBasename(${service.name})}_srv_;
+  void handle_${tmpltHelper.getBasename(${service.name})}(const std::shared_ptr<${tmpltHelper.slash2Cc(${tmpltHelper.convServiceType(${service.type}, ${rosParam})})}::Request> request, std::shared_ptr<${tmpltHelper.slash2Cc(${tmpltHelper.convServiceType(${service.type}, ${rosParam})})}::Response> response);
 #end
 
 #end
@@ -257,11 +257,11 @@ private:
    * - Result: ${action.docResult}
    */
 #end
-  rclcpp_action::Client<${tmpltHelper.capitalize(${action.name})}>::SharedPtr ${action.name}_client_;
-  void send_${action.name}_goal();
-  void ${action.name}_action_response(rclcpp_action::ClientGoalHandle<${tmpltHelper.capitalize(${action.name})}>::SharedPtr goal_handle);
-  void ${action.name}_action_feedback(rclcpp_action::ClientGoalHandle<${tmpltHelper.capitalize(${action.name})}>::SharedPtr, const std::shared_ptr<const ${tmpltHelper.capitalize(${action.name})}::Feedback> feedback);
-  void ${action.name}_action_result(const rclcpp_action::ClientGoalHandle<${tmpltHelper.capitalize(${action.name})}>::WrappedResult & result);
+  rclcpp_action::Client<${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}>::SharedPtr ${tmpltHelper.getBasename(${action.name})}_client_;
+  void send_${tmpltHelper.getBasename(${action.name})}_goal();
+  void ${tmpltHelper.getBasename(${action.name})}_action_response(rclcpp_action::ClientGoalHandle<${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}>::SharedPtr goal_handle);
+  void ${tmpltHelper.getBasename(${action.name})}_action_feedback(rclcpp_action::ClientGoalHandle<${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}>::SharedPtr, const std::shared_ptr<const ${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}::Feedback> feedback);
+  void ${tmpltHelper.getBasename(${action.name})}_action_result(const rclcpp_action::ClientGoalHandle<${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}>::WrappedResult & result);
 #end
 #foreach($action in ${rosParam.actionServers})
 #if( ${action.isDocExist()} )
@@ -272,11 +272,11 @@ private:
    * - Result: ${action.docResult}
    */
 #end
-  rclcpp_action::Server<${tmpltHelper.capitalize(${action.name})}>::SharedPtr ${action.name}_server_;
-  rclcpp_action::GoalResponse handle_goal_${action.name}(const rclcpp_action::GoalUUID & uuid, std::shared_ptr<const ${tmpltHelper.capitalize(${action.name})}::Goal> goal);
-  rclcpp_action::CancelResponse handle_cancel_${action.name}(const std::shared_ptr<GoalHandle${tmpltHelper.capitalize(${action.name})}> goal_handle);
-  void handle_accepted_${action.name}(const std::shared_ptr<GoalHandle${tmpltHelper.capitalize(${action.name})}> goal_handle);
-  void execute_${action.name}(const std::shared_ptr<GoalHandle${tmpltHelper.capitalize(${action.name})}> goal_handle);
+  rclcpp_action::Server<${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}>::SharedPtr ${tmpltHelper.getBasename(${action.name})}_server_;
+  rclcpp_action::GoalResponse handle_goal_${tmpltHelper.getBasename(${action.name})}(const rclcpp_action::GoalUUID & uuid, std::shared_ptr<const ${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}::Goal> goal);
+  rclcpp_action::CancelResponse handle_cancel_${tmpltHelper.getBasename(${action.name})}(const std::shared_ptr<GoalHandle${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}> goal_handle);
+  void handle_accepted_${tmpltHelper.getBasename(${action.name})}(const std::shared_ptr<GoalHandle${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}> goal_handle);
+  void execute_${tmpltHelper.getBasename(${action.name})}(const std::shared_ptr<GoalHandle${tmpltHelper.capitalize(${tmpltHelper.getBasename(${action.name})})}> goal_handle);
 #end
 
 #end
