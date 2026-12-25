@@ -1,0 +1,14 @@
+﻿eval9_camera_publisher_node:
+  ros__parameters:
+    # Parameter: camera_index
+    # Type: int
+    camera_index: 0
+    # Parameter: image_width
+    # Type: int
+    image_width: 640
+    # Parameter: image_height
+    # Type: int
+    image_height: 480
+    # Parameter: frame_id
+    # Type: string
+    frame_id: "camera"

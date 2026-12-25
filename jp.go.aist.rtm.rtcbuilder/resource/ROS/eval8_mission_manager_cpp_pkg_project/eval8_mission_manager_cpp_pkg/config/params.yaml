@@ -1,0 +1,29 @@
+mission_manager_node:
+  ros__parameters:
+    # Parameter: target_x
+    # Type: double
+    # Min: -100.0
+    # Max: 100.0
+    # Step: 0.1
+    target_x: 2.0
+
+    # Parameter: target_y
+    # Type: double
+    # Min: -100.0
+    # Max: 100.0
+    # Step: 0.1
+    target_y: 1.0
+
+    # Parameter: target_yaw
+    # Type: double
+    # Min: -3.14159
+    # Max: 3.14159
+    # Step: 0.01
+    target_yaw: 0.0
+
+    # Parameter: goal_timeout_sec
+    # Type: double
+    # Min: 0.1
+    # Max: 300.0
+    # Step: 0.1
+    goal_timeout_sec: 30.0

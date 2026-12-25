@@ -1,0 +1,21 @@
+${rosParam.nodeName}:
+#if( ${rosParam.parameters.size()}==0 )
+  # No ROS parameters defined in UI
+  ros__parameters: {}
+#else
+  ros__parameters:
+#foreach($param in ${rosParam.parameters})
+    ${sharp} Parameter: ${param.name}
+    ${sharp} Type: ${param.type}
+#if($param.docDescription && "$!param.docDescription.trim()" != "")
+    ${sharp} Description: ${param.docDescription}
+#end
+#if(${param.min})    ${sharp} Min: ${tmpltHelper.convParamValue(${param.min}, ${param.type})}
+#end
+#if(${param.max})    ${sharp} Max: ${tmpltHelper.convParamValue(${param.max}, ${param.type})}
+#end
+#if(${param.step})    ${sharp} Step: ${tmpltHelper.convParamValue(${param.step}, ${param.type})}
+#end
+    ${param.name}: ${tmpltHelper.quoteDefault(${param})}
+#end
+#end
